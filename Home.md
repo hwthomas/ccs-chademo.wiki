@@ -9,7 +9,7 @@ This Wiki is at (https://github.com/hwthomas/ccs-chademo.wiki)
 - [[RPi4b Initial Configuration]]
 
 ### Qualcomm AR7420 Modifications
-- [[Qualcomm AR740 Homeplug Modem Modification]]
+- [[Qualcomm AR7420 Homeplug Modem Modification]]
 
 ### Waveshare RS485 CAN HAT set-up
 - [[RS485 CAN HAT]]
