@@ -8,7 +8,7 @@ This Wiki is at (https://github.com/hwthomas/ccs-chademo.wiki)
 ### Installing on Raspberry Pi 4b 
 - [[RPi4b Initial Configuration]]
 
-### Qualcomm AR740 Modifications
+### Qualcomm AR7420 Modifications
 - [[Qualcomm AR740 Homeplug Modem Modification]]
 
 ### Waveshare RS485 CAN HAT set-up
