@@ -6,7 +6,7 @@ The hardware is based on using a Raspberry Pi4b fitted with a Waveshare RS485 CA
 This Wiki is at https://github.com/hwthomas/ccs-chademo.wiki
 
 ### Installing on Raspberry Pi 4b 
-- [[RPi4b Initial Configuration]
+- [[RPi4b Initial Configuration]]
 
 ### Qualcomm AR740 Modifications
 - [[Qualcomm AR740 Homeplug Modem Modification]]
