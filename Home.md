@@ -3,7 +3,7 @@
 This aims to bring together documentation from various other OpenInverter projects, especially https://github.com/uhi22/pyPlc.
 The hardware is based on using a Raspberry Pi4b fitted with a Waveshare RS485 CAN HAT board to connect to the Nissan Leaf CAN bus.
 
-This Wiki is at https://github.com/hwthomas/ccs-chademo.wiki
+This Wiki is at (https://github.com/hwthomas/ccs-chademo.wiki)
 
 ### Installing on Raspberry Pi 4b 
 - [[RPi4b Initial Configuration]]
