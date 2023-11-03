@@ -1,5 +1,57 @@
 Discussion and Wiki
 
+# Installation on Raspberry Pi
+
+Pitfall: Pcap-ct does not work with Python 3.4. After update to Python 3.8, it works.
+
+To try out, we use an old raspberry pi (first generation).
+
+Install an image on a fresh 16GB SD card, using the Raspberry Pi Imager from https://www.raspberrypi.com/software/.
+Surprise: The imager does not ask for the model of the Raspberry. It just works on the old model. Fine.
+
+In the Imager, we enable the SSH, this makes it possible to work remote on the raspberry.
+
+On PC, we install putty, so that we are able to open an remote shell.
+
+Start putty and connect to the raspberry.
+
+Install samba server on the raspberry, to be able to access the files from remote. https://www.elektronik-kompendium.de/sites/raspberry-pi/2007071.htm
+
+Install wireshark
+```
+	sudo apt-get install wireshark
+```
+Choose "yes" for the question whether other users shall be able to trace network traffic.
+
+Install tcpdump, to be able to log the network traffic in background:
+```
+    sudo apt-get install tcpdump
+```
+
+
+Clone the two github repositories, and compile the OpenV2Gx EXI decoder/encoder:
+```
+	cd $home
+	mkdir myprogs
+	cd myprogs
+	git clone http://github.com/uhi22/pyPlc
+	git clone http://github.com/uhi22/OpenV2Gx
+	cd OpenV2Gx/Release
+	make
+```
+(this may take some minutes)
+(In case you later change something in the code, use `make all` to build again.)
+
+Test the EXI decoder/encoder
+```
+	cd $home/myprogs/OpenV2Gx/Release
+	./OpenV2G.exe DD809a0010d0400000c800410c8000
+	./OpenV2G.exe EDB_5555aaaa5555aaaa
+```
+This should run without error and show the decoded/encoded data in the command window.
+
+Now we go to the python part.
+
 
 Installation / Preconditions on PC side
 Usage on Windows10
