@@ -1,21 +1,13 @@
-Discussion and Wiki
-
 # Installation on Raspberry Pi
+These instructions assume the use of a Raspberry Pi 4b, which has adequate power to run a desktop OS and the 64-bit OS.
 
-Pitfall: Pcap-ct does not work with Python 3.4. After update to Python 3.8, it works.
+Download the OS onto a clean 16Gb SD card using instructions from https://www.raspberrypi.com/software/operating-systems/  
+Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is easiest to start with.
+The GUI version comes with python3, Samba, etc already installed.
 
-To try out, we use an old raspberry pi (first generation).
+In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi.
 
-Install an image on a fresh 16GB SD card, using the Raspberry Pi Imager from https://www.raspberrypi.com/software/.
-Surprise: The imager does not ask for the model of the Raspberry. It just works on the old model. Fine.
-
-In the Imager, we enable the SSH, this makes it possible to work remote on the raspberry.
-
-On PC, we install putty, so that we are able to open an remote shell.
-
-Start putty and connect to the raspberry.
-
-Install samba server on the raspberry, to be able to access the files from remote. https://www.elektronik-kompendium.de/sites/raspberry-pi/2007071.htm
+IF CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
 
 Install wireshark
 ```
@@ -50,16 +42,16 @@ Test the EXI decoder/encoder
 ```
 This should run without error and show the decoded/encoded data in the command window.
 
-Now we go to the python part.
+## Python installation checks ##
+
+Check python version
+    `python --version`
+
+Note: Pcap-ct requires Python >= 3.8
 
 ```
 	cd $home/myprogs/pyPlc
 ```
-
-Check python version
-
-`python --version`
-reports e.g. 3.9.2.
 
 Install the python library for accessing the network interface.
 Also for the superuser (otherwise the import pcap fails).
