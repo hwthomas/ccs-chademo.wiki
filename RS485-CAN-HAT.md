@@ -5,29 +5,32 @@ The Waveshare RS485/CAN hat attaches to the 40-pin GPIO connector on your Raspbe
 
 The Linux kernel of the Raspberry PI operating system can handle a CAN device, based on the Microchip MCP2515. We just need to enable it with the help of a device tree overlay. Assuming that your Raspberry PI is all booted up, run the following command to edit the config.txt file in the boot partition:
 
-sudo nano /boot/config.txt
+  ``sudo nano /boot/config.txt``  
+
 Add this line to the file:
 
-dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
+  ``dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000``  
 
 This assumes the manufacturer installed a 12 MHz crystal oscillator on your Waveshare RS485/CAN hat. It’s the shiny silver colored and oval shaped component on the edge of the board. The number on it should read 12.000.
 
 One more step, before we can use the Waveshare RS485/CAN hat as a SocketCAN interface on the Raspberry PI: We need to enable SPI communication with the help of the raspi-config tool. Open it by running command:
 
-sudo raspi-config
+  ``sudo raspi-config``  
+
 Go to section Interface Options → SPI and select Yes to enable the SPI interface.
 
 Run the following command to list all CAN devices that the Linux kernel detected:
 
-ip addr | grep "can"
+  ``ip addr | grep "can"``  
 
 Before our Raspberry PI can bring the can0 SocketCAN network interface in the UP state, we need to first load the SocketCAN related kernel modules. Open up the terminal again and run these commands:
 
-sudo modprobe can
-sudo modprobe can_raw
+    sudo modprobe can
+    sudo modprobe can_raw  
+
 To verify that the SocketCAN related kernel modules loaded properly, run:
 
-lsmod | grep "can"
+  ``lsmod | grep "can"``  
 
 Bring the can0 SocketCAN network interface in the UP state. It is a two step process:
 
@@ -35,24 +38,26 @@ Configure the SocketCAN network interface.
 Transition the SocketCAN network interface to the UP state.
 Commencing with the first step, open up the terminal and run the command:
 
-sudo ip link set can0 type can bitrate 500000 restart-ms 100
+  ``sudo ip link set can0 type can bitrate 500000 restart-ms 100``  
+
 This configures the can0 network interface for a CAN communication speed of 500,000 bits/second. Feel free to adjust this to match the CAN communication speed on your CAN bus. Furthermore, it configures can0 to automatically re-initialize the CAN controller in case of a CAN bus off event, after 100 milliseconds. Feel free to adjust this if needed, but 100 milliseconds works fine in most cases.
 
 With the can0 SocketCAN network interface configured, we can attempt to transition it to the UP state. From the terminal run the command:
 
-sudo ip link set up can0
-To verify that the can0 SocketCAN network interface successfully transitioned to the UP state, you can run the ip addr | grep "can" command one more time:
+  ``sudo ip link set up can0``  
 
-ip addr | grep "can"
+To verify that the can0 SocketCAN network interface successfully transitioned to the UP state,run  
+  ``ip addr | grep "can"``  
 
 We next need to install the can-utils package on our Raspberry PI system:
 
-sudo apt install can-utils
-
+  ``sudo apt install can-utils``  
 
 For receiving and displaying CAN messages, we run the candump program from the terminal:
 
-candump -tz can0	# -tz prints timestamp on each message
+  ``candump -tz can0``  
+
+NB -tz prints timestamp on each message
 
 We send a CAN message with the cansend program. For example this CAN message:
 
@@ -60,20 +65,22 @@ CAN identifier: 456h
 CAN data: 00h FFh AAh 55h 01h 02h 03h 04h (8 bytes)
 To send this CAN message using our can0 CAN network interface, run this command in the terminal:
 
-cansend can0 456#00FFAA5501020304
-Note that you can run candump in another terminal at the same time, to see the transmitted message on the CAN bus:
+  ``cansend can0 456#00FFAA5501020304``  
+
+You can run candump in another terminal at the same time, to see the transmitted message on the CAN bus:
 (Note - this doesn't seem to work at the moment)
 
-Note that you need to perform the above steps each time you reboot your Raspberry PI:
 
-Loading the kernel modules:
-sudo modprobe can
-sudo modprobe can_raw
-Configuring the SocketCAN network interface:
-sudo ip link set can0 type can bitrate 500000 restart-ms 100
-Bringing the SocketCAN network interface in the UP state:
-sudo ip link set up can0
-Luckily, you can automatic these steps. Refer to the tutorial about how to automatically bring up a SocketCAN network interface for more information.
+__Note that you need to perform the above steps each time you reboot your Raspberry PI__
+
+eg  
+ ``sudo modprobe can``  
+  ``sudo modprobe can_raw  ``  
+  ``sudo ip link set can0 type can bitrate 500000 restart-ms 100``  
+  ``sudo ip link set up can0``  
+
+Luckily, you can automatic these steps, as follows.
+
 
 
 
