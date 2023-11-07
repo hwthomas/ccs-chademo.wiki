@@ -115,7 +115,11 @@ Reboot the system and check that the `systemd-networkd` interface is running, an
     ip addr | grep "can"  
     ip -details link show can0  
 
-### Install python-can library ###  
+### Install python-can library ### 
+
+  ``pip3 install python-can`` 
+
+
 
 
 
