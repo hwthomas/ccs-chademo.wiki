@@ -57,7 +57,7 @@ For receiving and displaying CAN messages, we run the candump program from the t
 
   ``candump -tz can0``  
 
-NB -tz prints timestamp on each message
+NB ``-tz`` prints timestamp on each message
 
 We send a CAN message with the cansend program. For example this CAN message:
 
@@ -73,7 +73,7 @@ You can run candump in another terminal at the same time, to see the transmitted
 
 __Note that you need to perform the above steps each time you reboot your Raspberry PI__
 
-eg  
+ie  
  ``sudo modprobe can``  
   ``sudo modprobe can_raw  ``  
   ``sudo ip link set can0 type can bitrate 500000 restart-ms 100``  
