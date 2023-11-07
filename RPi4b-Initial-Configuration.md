@@ -1,8 +1,11 @@
 # Installation on Raspberry Pi
 These instructions assume the use of a Raspberry Pi 4b, which has adequate power to run a desktop OS and the 64-bit OS.
 
-Download the OS onto a clean 16Gb SD card using instructions from https://www.raspberrypi.com/software/operating-systems/  
-Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is easiest to start with.
+Download the OS onto a clean 16Gb SD card using instructions from  
+
+https://www.raspberrypi.com/software/operating-systems/
+  
+Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is perhaps easiest to start with.
 The GUI version comes with python3, Samba, etc already installed.
 
 In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi.
