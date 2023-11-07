@@ -83,7 +83,9 @@ Luckily, you can automatic these steps, as follows.
 
 First, add a file to the ``/etc/modules-load.d/`` directory (needs root permissions) so that the `can` and `can_raw`  SocketCAN kernel modules are loaded at boot time.  
 
-ie ceate `sudo nano /etc/modules-load.d/can.conf` with contents  
+    sudo nano /etc/modules-load.d/can.conf  
+
+with contents  
 
     can
     can_raw  
