@@ -10,7 +10,7 @@ The GUI version comes with python3, Samba, etc already installed.
 
 In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi.
 
-IF CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
+If CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
 
 Install wireshark
 ```
