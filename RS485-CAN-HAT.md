@@ -97,7 +97,7 @@ Use ``systemd-networkd`` to manage SocketCAN network interfaces, and enable for 
     sudo systemctl start systemd-networkd
     sudo systemctl enable systemd-networkd  
 
-Configure SocketCAN network interface  
+### Configure SocketCAN network interface ###  
 
     sudo nano /etc/systemd/network/80-can.network  
 
@@ -114,6 +114,10 @@ Reboot the system and check that the `systemd-networkd` interface is running, an
 
     ip addr | grep "can"  
     ip -details link show can0  
+
+### Install python-can library ###  
+
+
 
 
   
