@@ -90,7 +90,36 @@ with contents
     can
     can_raw  
 
-on separate lines, and save.
+on separate lines, and save.  
+
+Use ``systemd-networkd`` to manage SocketCAN network interfaces, and enable for restart on boot-up
+ 
+    sudo systemctl start systemd-networkd
+    sudo systemctl enable systemd-networkd  
+
+Configure SocketCAN network interface  
+
+    sudo nano /etc/systemd/network/80-can.network  
+
+Add the following lines to this `80-can.network` file, and save.
+
+    [Match]
+    Name=can0
+      
+    [CAN]
+    BitRate=500K
+    RestartSec=100mS
+
+Reboot the system and check that the `systemd-networkd` interface is running, and with the correct parameters
+
+    ip addr | grep "can"  
+    ip -details link show can0  
+
+
+  
+
+
+
 
 
 
