@@ -79,7 +79,16 @@ ie
   ``sudo ip link set can0 type can bitrate 500000 restart-ms 100``  
   ``sudo ip link set up can0``  
 
-Luckily, you can automatic these steps, as follows.
+Luckily, you can automatic these steps, as follows.  
+
+First, add a file to the ``/etc/modules-load.d/`` directory (needs root permissions) so that the `can` and `can_raw`  SocketCAN kernel modules are loaded at boot time.  
+
+ie ceate `sudo nano /etc/modules-load.d/can.conf` with contents  
+
+    can
+    can_raw  
+
+on separate lines, and save.
 
 
 
