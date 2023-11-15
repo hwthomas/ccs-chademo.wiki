@@ -67,8 +67,9 @@ To send this CAN message using our can0 CAN network interface, run this command 
 
   ``cansend can0 456#00FFAA5501020304``  
 
-You can run candump in another terminal at the same time, to see the transmitted message on the CAN bus:
-(Note - this doesn't seem to work at the moment)
+If you only have a single RS485/CAN module attached to thr RPi, and you monitor the CAN_H and CAN_L lines with a scope, you will see that after sending just this 1 message the output continues indefinitely.  This is because part of the CAN message, which *all* other stations will respond to, is an inbuilt __ACK__, and if the transmitting node does not receive one, it will retransmit its message (and so on and...).  
+
+You can run ``candump`` in another terminal at the same time, to see the transmitted message on the CAN bus, but - this doesn't seem to work at the moment, and ``candump`` will hang until it sees a message from another node.
 
 
 __Note that you need to perform the above steps each time you reboot your Raspberry PI__
