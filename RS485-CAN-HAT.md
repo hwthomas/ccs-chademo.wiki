@@ -59,15 +59,13 @@ For receiving and displaying CAN messages, we run the candump program from the t
 
 NB ``-tz`` prints timestamp on each message
 
-We send a CAN message with the cansend program. For example this CAN message:
+We send a CAN message with the ``cansend`` program. For example:-  
 
-CAN identifier: 456h
-CAN data: 00h FFh AAh 55h 01h 02h 03h 04h (8 bytes)
-To send this CAN message using our can0 CAN network interface, run this command in the terminal:
+CAN identifier: 456h; CAN data: 00h FFh AAh 55h 01h 02h 03h 04h (8 bytes)  
 
   ``cansend can0 456#00FFAA5501020304``  
 
-If you only have a single RS485/CAN module attached to thr RPi, and you monitor the CAN_H and CAN_L lines with a scope, you will see that after sending just this 1 message the output continues indefinitely.  This is because part of the CAN message, which *all* other stations will respond to, is an inbuilt __ACK__, and if the transmitting node does not receive one, it will retransmit its message (and so on and...).  
+If you only have a single RS485/CAN module attached to the RPi, and you monitor the CAN_H and CAN_L lines with a scope, you will see that after sending just this 1 message the output continues indefinitely.  This is because part of the CAN message, which *all* other stations will respond to, is an inbuilt __ACK__, and if the transmitting node does not receive one, it will retransmit its message (and so on and...).  
 
 You can run ``candump`` in another terminal at the same time, to see the transmitted message on the CAN bus, but - this doesn't seem to work at the moment, and ``candump`` will hang until it sees a message from another node.
 
