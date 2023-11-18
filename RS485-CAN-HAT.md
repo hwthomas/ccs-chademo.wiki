@@ -118,7 +118,9 @@ Reboot the system and check that the `systemd-networkd` interface is running, an
 
   ``pip3 install python-can`` 
 
-*** Notes from MyNissanLeaf forum  ***
+
+
+### Notes from MyNissanLeaf forum  ###  
 
 https://mynissanleaf.com/viewtopic.php?t=4131&start=510
 
