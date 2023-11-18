@@ -6,16 +6,14 @@ The hardware is based on using a Raspberry Pi4b fitted with a Waveshare RS485 CA
 This Wiki is at (https://github.com/hwthomas/ccs-chademo.wiki)
 
 ### Installing on Raspberry Pi 4b 
-- [RPi4b Initial Configuration]
+- [[RPi4b Initial Configuration]]
 
 ### Qualcomm AR7420 Modifications
-- [Qualcomm AR7420 Homeplug Modem Modification]
+- [[Qualcomm AR7420 Homeplug Modem Modification]]
 
 ### Waveshare RS485 CAN HAT set-up
-- [RS485 CAN HAT]
+- [[RS485 CAN HAT]]
 
 ### Nissan Leaf CAN bus Comms and IDs ###
-- [Nissan Leaf CAN bus Comms and IDs]
-
-
+- [[Nissan Leaf CAN bus Comms and IDs]]
 
