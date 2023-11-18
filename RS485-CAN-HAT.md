@@ -120,6 +120,8 @@ Reboot the system and check that the `systemd-networkd` interface is running, an
 
 *** Notes from MyNissanLeaf forum  ***
 
+https://mynissanleaf.com/viewtopic.php?t=4131&start=510
+
 LEAF active queries and replies use [UDS](https://en.wikipedia.org/wiki/Unified_Diagnostic_Services) over [ISO-TP](https://en.wikipedia.org/wiki/ISO_15765-2). Unfortunately the wikipedia documentation is incomplete, and the addresses and data bytes are not defined by the standard anyway, so are all informed guesswork.
 
 A simple example would be reading the odometer, where both query and reply each fit in single packets:
