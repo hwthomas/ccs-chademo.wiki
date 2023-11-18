@@ -2,12 +2,14 @@ This page gathers information about the Nissan Leaf (Later models - 2018 onwards
 
 As I have a Nissan Leaf Tekna+ (2020) this is what is considered here.  
 
+As a start, see github repo by DalaTheGreat at https://github.com/dalathegreat/leaf_can_bus_messages  
+and the document referenced in it at https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view  
+which describes the __request/reply__ mechanism used by Nissan.
 
-### Notes from MyNissanLeaf forum  ###  
+There is also a lot of historical information at the MyNissanLeaf forum topic here:-
+https://mynissanleaf.com/viewtopic.php?t=4131&start=510  from which the following notes are copied...
 
-https://mynissanleaf.com/viewtopic.php?t=4131&start=510
-
-LEAF active queries and replies use [UDS](https://en.wikipedia.org/wiki/Unified_Diagnostic_Services) over [ISO-TP](https://en.wikipedia.org/wiki/ISO_15765-2). Unfortunately the wikipedia documentation is incomplete, and the addresses and data bytes are not defined by the standard anyway, so are all informed guesswork.
+...LEAF active queries and replies use [UDS](https://en.wikipedia.org/wiki/Unified_Diagnostic_Services) over [ISO-TP](https://en.wikipedia.org/wiki/ISO_15765-2). Unfortunately the wikipedia documentation is incomplete, and the addresses and data bytes are not defined by the standard anyway, so are all informed guesswork.
 
 A simple example would be reading the odometer, where both query and reply each fit in single packets:
 Code: [Select all](https://mynissanleaf.com/viewtopic.php?t=4131&start=510#)
