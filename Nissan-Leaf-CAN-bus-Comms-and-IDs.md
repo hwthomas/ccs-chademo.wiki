@@ -34,6 +34,11 @@ See https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/ 
 
 The ISO-TP defines four frame types:
 
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
 
 +------------+-------+--------------------------------+
 |  Type      |  Code | Description                    +
