@@ -10,25 +10,26 @@ There is also a lot of historical information at the MyNissanLeaf forum topic he
 https://mynissanleaf.com/viewtopic.php?t=4131&start=510  from which the following notes are copied...
 
 ...LEAF active queries and replies use [UDS](https://en.wikipedia.org/wiki/Unified_Diagnostic_Services) over [ISO-TP](https://en.wikipedia.org/wiki/ISO_15765-2). Unfortunately the wikipedia documentation is incomplete, and the addresses and data bytes are not defined by the standard anyway, so are all informed guesswork.
+ 
+See https://mynissanleaf.com/viewtopic.php?t=4131&start=510# for following (example) details
 
-A simple example would be reading the odometer, where both query and reply each fit in single packets:
-Code: [Select all](https://mynissanleaf.com/viewtopic.php?t=4131&start=510#)
+    Query: 743#022119FFFFFFFFFF
+    Reply: 763#056119005D6AFFFF
+    743 is the query address for the instrument cluster
+    The first data byte 02 is the ISO-TP header:
+    - 0 in the upper 4 bits means that this is a single ISO-TP packet.
+    - 2 in the lower 4 bits means there are two UDS data bytes (21 19):
+    - - 21 is the UDS service ID "Read data by local ID", which takes one parameter
+    - - 19 is the local ID, which the instrument cluster interprets as odometer.
+    The remaining FF bytes are padding.
 
-Query: 743#022119FFFFFFFFFF
-Reply: 763#056119005D6AFFFF
-743 is the query address for the instrument cluster
-The first data byte 02 is the ISO-TP header:
-- 0 in the upper 4 bits means that this is a single ISO-TP packet.
-- 2 in the lower 4 bits means there are two UDS data bytes (21 19):
-- - 21 is the UDS service ID "Read data by local ID", which takes one parameter
-- - 19 is the local ID, which the instrument cluster interprets as odometer.
-The remaining FF bytes are padding.
+    763 is the reply address (for the instrument cluster)
+    The first byte 05 is the ISO-TP header:
+    - 0 in the upper 4 bits means that this is a single ISO-TP packet.
+    - 5 in the lower 4 bits means there are five UDS data bytes (61 19 00 5D 6A)
+    - - 61 19 is the same as in the query, with 0x40 added to the service ID to indicate it is a reply.
+    - - 005D6A is the odometer reading.
+    The remaining FF bytes are padding.  
 
-763 is the reply address (for the instrument cluster)
-The first byte 05 is the ISO-TP header:
-- 0 in the upper 4 bits means that this is a single ISO-TP packet.
-- 5 in the lower 4 bits means there are five UDS data bytes (61 19 00 5D 6A)
-- - 61 19 is the same as in the query, with 0x40 added to the service ID to indicate it is a reply.
-- - 005D6A is the odometer reading.
-The remaining FF bytes are padding.
+
 
