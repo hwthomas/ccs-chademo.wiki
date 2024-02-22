@@ -32,10 +32,13 @@ See https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/ 
     The remaining FF bytes are padding.  
 
 
-<br class="Apple-interchange-newline">
-Type | Code | Description
--- | -- | --
-Single frame (SF) | 0 | The single frame transferred contains the complete payload of up to 7 bytes (normal addressing) or 6 bytes (extended addressing)
+The ISO-TP defines four frame types:
+
+
++------------+-------+--------------------------------+
+|  Type      |  Code | Description                    +
++----------- |------ |--------------------------------+
++ Single frame (SF) | 0 | The single frame transferred contains the complete payload of up to 7 bytes (normal addressing) or 6 bytes (extended addressing)
 First frame (FF) | 1 | The first frame of a longer multi-frame message packet, used when more than 6/7 bytes of data segmented must be communicated. The first frame contains the length of the full packet, along with the initial data.
 Consecutive frame (CF) | 2 | A frame containing subsequent data for a multi-frame packet
 Flow control frame (FC) | 3 | the response from the receiver, acknowledging a First-frame segment. It lays down the parameters for the transmission of further consecutive frames.
