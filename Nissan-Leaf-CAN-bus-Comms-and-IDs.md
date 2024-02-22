@@ -7,11 +7,11 @@ and the document referenced in it at https://drive.google.com/file/d/1jH9cgm5v23
 which describes the __request/reply__ mechanism used by Nissan.
 
 There is also a lot of historical information at the MyNissanLeaf forum topic here:-
-https://mynissanleaf.com/viewtopic.php?t=4131&start=510  from which the following notes are copied...
+https://mynissanleaf.com/viewtopic.php?f=44&t=11676 from which the following notes are copied...
 
 ...LEAF active queries and replies use [UDS](https://en.wikipedia.org/wiki/Unified_Diagnostic_Services) over [ISO-TP](https://en.wikipedia.org/wiki/ISO_15765-2). Unfortunately the wikipedia documentation is incomplete, and the addresses and data bytes are not defined by the standard anyway, so are all informed guesswork.
  
-See https://mynissanleaf.com/viewtopic.php?t=4131&start=510# for following (example) details
+See https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/ for following (example) details
 
     Query: 743#022119FFFFFFFFFF
     Reply: 763#056119005D6AFFFF
