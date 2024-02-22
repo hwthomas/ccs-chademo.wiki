@@ -34,23 +34,19 @@ See https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/ 
 
 The ISO-TP defines four frame types:
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+    |         Type            |  Code  |                               Description                                             |
+    |                         |        |                                                                                       |
+    | Single frame (SF)       |   0    |  The single frame transferred contains the complete payload of up to 7 bytes          |
+    | First frame (FF)        |   1    |  The first frame of a longer multi-frame message packet                               |
+    |                         |        |  The first frame contains the length of the full packet, along with the initial data  |                                                                                   
+    | Consecutive frame (CF)  |   2    |  A frame containing subsequent data for a multi-frame packet                          |
+    | Flow control frame (FC) |   3    |  the response from the receiver, acknowledging a First-frame segment                  |
+    |                         |        |                                                                                       |
 
-+------------+-------+--------------------------------+
-|  Type      |  Code | Description                    +
-+------------+-------+--------------------------------+
+    +------------+-------+--------------------------------+
+    |  Type      |  Code | Description                    +
+    +------------+-------+--------------------------------+
 
- Single frame (SF) | 0 | The single frame transferred contains the complete payload of up to 7 bytes (normal addressing) or 6 bytes (extended addressing)
-First frame (FF) | 1 | The first frame of a longer multi-frame message packet, used when more than 6/7 bytes of data segmented must be communicated. The first frame contains the length of the full packet, along with the initial data.
-Consecutive frame (CF) | 2 | A frame containing subsequent data for a multi-frame packet
-Flow control frame (FC) | 3 | the response from the receiver, acknowledging a First-frame segment. It lays down the parameters for the transmission of further consecutive frames.
-  | 4..15 | Reserved
-
-<p style="margin: 0.5em 0px 0px; padding-bottom: 0.5em; color: rgb(32, 33, 34); font-family: sans-serif; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">A message of seven bytes or less is sent in a single frame, with the initial byte containing the type (0) and payload length (1-7 bytes). With the 0 in the type field, this can also pass as a simpler protocol with a length-data format and is often misinterpreted as such.
 
     +------------+------------+-----------+
     | Header 1   | Header 2   | Header 3  |
