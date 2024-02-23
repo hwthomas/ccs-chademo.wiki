@@ -1,3 +1,19 @@
+
+
+The ISO-TP defines four frame types:
+
+|         Type            | Code |                               Description                                 |
+|-------------------------|:----:|:-------------------------------------------------------------------------:|
+| Single frame (SF)       |  0   |  The single frame contains the complete payload of up to 7 bytes   |
+| First frame (FF)        |  1   |   The First Frame of a longer multi-frame message packet. This contains
+|||the length of the _full packet_, and the initial data packet|                      
+| Consecutive frame (CF)  |  2   |  A frame containing subsequent data for a multi-frame packet              |
+| Flow control frame (FC) |  3   |  The response from the receiver, acknowledging a First-frame segment      |
+
+
+
+
+
 This page gathers information about the Nissan Leaf (Later models - 2018 onwards) communications and the IDs relating to the main battery parameters needed by a CHAdeMO to CCS converter.  The CCS end of the conversion is handled well by https://github.com/uhi22/PyPlc, but so far there is less information about the car CAN-bus interface.  
 
 As I have a Nissan Leaf Tekna+ (2020) this is what is considered here.  
@@ -30,18 +46,3 @@ See https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/ 
     - - 61 19 is the same as in the query, with 0x40 added to the service ID to indicate it is a reply.
     - - 005D6A is the odometer reading.
     The remaining FF bytes are padding.  
-
-
-The ISO-TP defines four frame types:
-
-|         Type            | Code |                               Description                                 |
-|-------------------------|:----:|:-------------------------------------------------------------------------:|
-| Single frame (SF)       |  0   |  The single frame contains the complete payload of up to 7 bytes   |
-| First frame (FF)        |  1   |   The First Frame of a longer multi-frame message packet. This contains
-|||the length of the _full packet_, and the initial data | 
-                                                                                  
-| Consecutive frame (CF)  |   2    |  A frame containing subsequent data for a multi-frame packet              |
-| Flow control frame (FC) |   3    |  the response from the receiver, acknowledging a First-frame segment      |
-|                         |        |                                                                           |
-|                         |        |                                                                           |
-
