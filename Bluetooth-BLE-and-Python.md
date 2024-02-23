@@ -17,4 +17,7 @@ UUID: 0000ffe1-0000-1000-8000-00805f9b34fb that stores 20 bytes of unformatted d
 
 When the 'central device' wants to send data to the module, it writes to the characteristic with the desired content.  
 When the module wants to send data, it sends a notification to the 'central device', which needs to be set up (in software) to respond to this notification and read the data.
+  
+### Building arbitrary CAN messages using the ELM327  
+
 
