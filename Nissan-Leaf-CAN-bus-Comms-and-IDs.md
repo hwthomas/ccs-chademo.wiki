@@ -34,14 +34,16 @@ See https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/ 
 
 The ISO-TP defines four frame types:
 
-    |         Type            |  Code  |                               Description                                 |
-    |                         |        |                                                                           |
-    | Single frame (SF)       |   0    |  The single frame contains the complete payload of up to 7 bytes          |
-    | First frame (FF)        |   1    |  The first frame of a longer multi-frame message packet                   |
-    |                         |        |  The FF contains the length of the full packet, and the initial data      |                                                                                   
-    | Consecutive frame (CF)  |   2    |  A frame containing subsequent data for a multi-frame packet              |
-    | Flow control frame (FC) |   3    |  the response from the receiver, acknowledging a First-frame segment      |
-    |                         |        |                                                                           |
+|         Type            |  Code  |                               Description                                 |
+|-------------------------|:------:|:-------------------------------------------------------------------------:|
+| Single frame (SF)       |   0    |  The single frame contains the complete payload of up to 7 bytes - the    |
+| First frame (FF)        |   1    |     First Frame of a longer multi-frame message packet. This contains     |
+|                         |        |         the length of the _full packet_, and the initial data             |                                                                                   
+| Consecutive frame (CF)  |   2    |  A frame containing subsequent data for a multi-frame packet              |
+| Flow control frame (FC) |   3    |  the response from the receiver, acknowledging a First-frame segment      |
+|                         |        |                                                                           |
+|                         |        |                                                                           |
+
 
 Colons can be used to align columns.
 
