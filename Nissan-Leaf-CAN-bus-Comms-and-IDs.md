@@ -8,7 +8,7 @@ As I have a Nissan Leaf Tekna+ (2020) this is what is considered here.
 
 As a start, see github repo by DalaTheGreat at https://github.com/dalathegreat/leaf_can_bus_messages  
 and the document referenced in it at https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view  
-which describes the __request/reply__ mechanism used by Nissan.
+which describes the __request/reply__ mechanism (CAN-bus Id's 0x79b and 0x7bb) used by Nissan.
 
 There is also a lot of historical information at the MyNissanLeaf forum topic here:-
 https://mynissanleaf.com/viewtopic.php?f=44&t=11676 from which the following notes are copied...
