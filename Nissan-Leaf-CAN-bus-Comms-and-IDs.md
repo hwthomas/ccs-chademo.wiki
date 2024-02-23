@@ -20,14 +20,14 @@ The ISO-TP defines four frame types:
 
 |         Type            | Code |                               Description                                 |
 |-------------------------|:----:|:-------------------------------------------------------------------------:|
-| Single frame (SF)       |  0   |  The single frame contains the complete payload of up to 7 bytes   |
+| Single frame (SF)       |  0   |   The single frame contains the complete payload of up to 7 bytes         |
 | First frame (FF)        |  1   |   The First Frame of a longer multi-frame message packet. This contains
-|||the length of the _full packet_, and the initial data packet|                      
+|  |  |  the length of the _full packet_, and the initial data packet|                      
 | Consecutive frame (CF)  |  2   |  A frame containing subsequent data for a multi-frame packet              |
 | Flow control frame (FC) |  3   |  The response from the receiver, acknowledging a First-frame segment      |
 
 
-For an example, see https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/ for details
+For a specific example, see https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-26#post-55804 for details
 
     Query: 743# 02 21 19 FF FF FF FF FF
     Reply: 763# 05 61 19 00 5D 6A FF FF
