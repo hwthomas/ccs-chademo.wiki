@@ -6,7 +6,7 @@ The primary need for using BLE is to communicate to an ELM327 OBD-II dongle (in 
   
 The information about BLE (Bluetooth Version 4.0+), which is somewhat different to earlier versions, is fairly complex, and has taken some time to bring together in a straightforward form.  The LeafSpy Android app uses the LELink2 ELM327 OBD-II dongle (amongst others) to read battery data from the Leaf, and the aim of the information gathered here is to build a similar program (in python3) to run on an RPi4b which could (possibly) provide the CHAdeMO CAN-bus interface to the Leaf.
 
-### Note on BLE Services and Characteristics in OBD BLE dongle (specifically the LELink2)...  
+### Note on BLE Services and Characteristics in OBD-II BLE dongle (specifically the LELink2)  
   
 The standard HM-10 BLE module (which uses the Texas CC2541 chip) exposes a BLE peripheral with a proprietary connectivity service  
 (UUID: 0000ffe0-0000-1000-8000-00805f9b34fb) that enables bidirectional comms between the module and any central device (eg RPi4b) connected to it.
