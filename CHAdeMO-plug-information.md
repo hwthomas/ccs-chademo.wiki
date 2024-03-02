@@ -20,8 +20,8 @@ http://erroneus.myevblog.com/2013/10/19/9mm-pins-for-jewelry-or-perhaps-rapid-ch
 
 Another early discussion on a CHAdeMO charger...  
   
-https://mynissanleaf.com/threads/mini-qc-rapid-charger-rc-project-for-leaf-qc-port.13349/page-1
-(also referenced as ...  
+https://mynissanleaf.com/threads/mini-qc-rapid-charger-rc-project-for-leaf-qc-port.13349/page-1  
+  (also referenced as ...  
   ...The community collaboration is here: http://www.mynissanleaf.com/viewtopic.php?f=44&t=13349  
 
 
