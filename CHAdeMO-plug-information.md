@@ -1,5 +1,6 @@
 The following taken from https://www.thingiverse.com/thing:121581
 
+"
 The plug tip and pin holder MUST be printed in a high temperature plastic such as ABS. Do not use PLA for the tip and holder. The rest of the parts can be PLA if you prefer.  My layer thickness was 0.3mm for the orange ABS sections, and 0.4mm (different nozzle) for the white PLA parts.
 
 I have deleted older revisions to make things clear. This one is my final version, so I will be making no further updates.
@@ -14,4 +15,11 @@ http://erroneus.myevblog.com/2013/12/15/1-5mm-pins-for-who-knows-what/
 The power pins have been much more challenging to obtain, they are 9.0mm nominal with a tolerance of +0.0 -0.1mm
 
 I have created a way to build the pins that are good up to 50amps with a 2awg cable. (overkill for ampacity, but good for sinking heat) Details and part numbers are here:  (these are the r4 pins)
-http://erroneus.myevblog.com/2013/10/19/9mm-pins-for-jewelry-or-perhaps-rapid-charging-a-car/
+http://erroneus.myevblog.com/2013/10/19/9mm-pins-for-jewelry-or-perhaps-rapid-charging-a-car/  
+"
+
+Another early discussion on a CHAdeMO charger...  
+  
+https://mynissanleaf.com/threads/mini-qc-rapid-charger-rc-project-for-leaf-qc-port.13349/page-1
+
+
