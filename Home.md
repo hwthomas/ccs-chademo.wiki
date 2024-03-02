@@ -18,6 +18,11 @@ This Wiki is at (https://github.com/hwthomas/ccs-chademo.wiki)
 - [[Nissan Leaf CAN bus Comms and IDs]]  
 
 ### Bluetooth BLE and Python  
-- [[Bluetooth BLE and Python]]    
+- [[Bluetooth BLE and Python]]  
+  
+### CHAdeMO plug construction 
+ - [[CHAdeMO plug information]]  
+
+  
 
 
