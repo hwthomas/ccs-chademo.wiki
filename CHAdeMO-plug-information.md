@@ -9,13 +9,21 @@ After the plug is printed, the holes for the pins should be cleaned/drilled with
 
 The tips of the data pins are: digikey part number ED90409-ND (gold pins) are soldered onto the center of the rod using a jig.
 
-See this blog post for instructions for the data pins:
-http://erroneus.myevblog.com/2013/12/15/1-5mm-pins-for-who-knows-what/
+See this blog post for instructions for the data pins:  
+  
+here is the new link to the 1.5mm pin fabrication steps.
+https://1drv.ms/u/s!Ah-wSazeIk6il1uwUCFKNesYAciV?e=4EBhFp
 
+power pins are here:
+https://1drv.ms/u/s!Ah-wSazeIk6il1o7ojQ8hqimbJr_?e=BBUD0P
+
+entire assembly is here
+https://1drv.ms/u/s!Ah-wSazeIk6il1yQpJV3vVhzOeBR?e=4ZLSuz  
+  
 The power pins have been much more challenging to obtain, they are 9.0mm nominal with a tolerance of +0.0 -0.1mm
 
 I have created a way to build the pins that are good up to 50amps with a 2awg cable. (overkill for ampacity, but good for sinking heat) Details and part numbers are here:  (these are the r4 pins)
-http://erroneus.myevblog.com/2013/10/19/9mm-pins-for-jewelry-or-perhaps-rapid-charging-a-car/  
+(see new link above)  
 "
 
 Another early discussion on a CHAdeMO charger...  
