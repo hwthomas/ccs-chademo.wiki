@@ -44,4 +44,55 @@ For a specific example, see [here](https://mynissanleaf.com/threads/leaf-canbus-
     - - 61 19 is the same as in the query, with 0x40 added to the service ID to indicate it is a reply.
 
     - - 005D6A is the odometer reading (which converts to 23,914 decimal).
-    The remaining FF bytes are padding to 8 data bytes
+    The remaining FF bytes are padding to 8 data bytes  
+  
+
+### Leaf CAN-buses  
+
+The messages on the LEAF EV CAN bus seem to be all repeating/periodic... with 2, 10, or 100 repetitions per second.  
+
+The LEAF appears to use "standard" 11-bit CAN frames exclusively. (no 29-bit extended frames)  
+So the Identifiers could range from 0 to 0x7FF  
+Along with the Identifier, the LEAF attaches one to eight bytes of payload data  
+I haven't seen any RTR transmissions (a special case), with ID and length but no data,  
+but my equipment could be missing those altogether.
+
+Putting the messages into groups, there are the highest-frequency ones, which appear every 10ms:  
+
+    ID 11A: 8 11800055400002CB 
+    ID 1D4: 8 F707000200066061 
+    ID 1DA: 8 0F000000000083AE 
+    ID 1DB: 8 0020C1EA00000080 
+    ID 1DC: 8 6E07BFFD0CCCD05D 
+    ID 1F2: 8 68646000003F0002  
+
+This one message appears every 20ms:  
+
+    ID 284: 8 0000000000009319  
+
+These are every 100ms:  
+
+    ID 380: 8 0204202100000028 
+    ID 50A: 6 0601001F0000 
+    ID 50B: 6 000000000000 
+    ID 50C: 6 000000005DC8 
+    ID 54A: 8 3C00700F0000006E
+    ID 54B: 8 0008800004000001
+    ID 54C: 8 FFFF000000F8FF00
+    ID 54F: 8 420000000B800829
+    ID 55A: 8 005445005F4382F0
+    ID 55B: 8 C8C0AA00BAC0218B
+    ID 56E: 1 86
+    ID 5BF: 8 000000003800001B  
+
+And these are slower.. 500ms:  
+
+    ID 5B9: 5 585A60F028
+    ID 5BC: 8 3A812B3EC80620F0
+    ID 5C0: 8 C0787CF2C8D80000  
+  
+And, that's really it.. these are all the messages on the EV BUS while driving.  
+Only 22 messages of 8 bytes or less  
+Further, we know most or all of the functions on the bus from the LAN chapter.  
+As far as reverse-engineering goes, this isn't a long shot... or Legendary Difficulty  
+
