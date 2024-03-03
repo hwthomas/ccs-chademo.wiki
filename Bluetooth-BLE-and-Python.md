@@ -20,4 +20,4 @@ When the module wants to send data, it sends a notification to the 'central devi
   
 ### Building arbitrary CAN messages using the ELM327  
 
-
+Although ELM Electronics is no longer in business, OBD-II chips to their open-sourced specification are still being produced, and information and applications notes are still available on the web.  In order to obtain information from the Nissan Leaf Li-Ion Battery Controller (LBC) with active multi-message queries as described in 
