@@ -18,6 +18,6 @@ UUID: 0000ffe1-0000-1000-8000-00805f9b34fb that stores 20 bytes of unformatted d
 When the 'central device' wants to send data to the module, it writes to the characteristic with the desired content.  
 When the module wants to send data, it sends a notification to the 'central device', which needs to be set up (in software) to respond to this notification and read the data.
   
-### Building arbitrary CAN messages using the ELM327  
+### Sending arbitrary CAN messages using the ELM327  
 
-Although ELM Electronics is no longer in business, OBD-II chips to their open-sourced specification are still being produced, and information and applications notes are still available on the web.  In order to obtain information from the Nissan Leaf Li-Ion Battery Controller (LBC) with active multi-message queries as described in 
+Although ELM Electronics is no longer in business, OBD-II chips to their open-sourced specification are still being produced, and information and applications notes are still available on the web as [ELM Application Notes](https://www.elmelectronics.com/appnotes.html).  In order to obtain information from the Nissan Leaf Li-Ion Battery Controller (LBC) with active multi-message queries as described in [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view), the most important details can be found in [Application Note AN07](https://www.elmelectronics.com/AppNotes/AppNote07.pdf) 
