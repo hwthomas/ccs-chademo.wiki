@@ -96,3 +96,65 @@ Only 22 messages of 8 bytes or less
 Further, we know most or all of the functions on the bus from the LAN chapter.  
 As far as reverse-engineering goes, this isn't a long shot... or Legendary Difficulty  
 
+This extract is from Mini-QC Rapid Charger forum page 20 - 
+And these are slower.. 500ms:  
+
+    ID 5B9: 5 585A60F028
+    ID 5BC: 8 3A812B3EC80620F0
+    ID 5C0: 8 C0787CF2C8D80000  
+  
+And, that's really it.. these are all the messages on the EV BUS while driving.  
+Only 22 messages of 8 bytes or less  
+Further, we know most or all of the functions on the bus from the LAN chapter.  
+As far as reverse-engineering goes, this isn't a long shot... or Legendary Difficulty  
+
+This extract is from Mini-QC Rapid Charger forum page 20 - 
+
+My Names for the Jolomo pins (not official):
+(looking at the open end of the plug)
+  
+             GP
+          x     QR   
+       x     EC    x   
+     PP    x     x   PM
+       x     GD    x
+          CL    CH
+             BR  
+
+(my guesses/interpretations...
+
+    GP = Ground, Protective
+    QR = QC Ready, QC applies 12v
+    EC = Enable Charger (permission to charge), car pulls to ground.
+    PP = Power, DC Plus, isolated
+    PM = Power, DC Minus, isolated
+    GD = Ground, Disable car motion, Plug Proximity
+    CH = CAN-High
+    CL = CAN-Low
+    BR = Enable Battery Relay closure, to begin charging, Ground from QC
+
+This is patterned after the info in these documents:
+The interface: http://chademo.com/05_interface.html
+The protocol: http://chademo.com/05_protocol.html
+
+Apparently this is the sequence of operation (guesses) :
+
+    GP and GD are grounded when the plug is inserted.
+    CH and CL are biased but not yet being used.
+    PP and PM are unpowered, but will carry the charging voltage & current.
+    
+    That leaves just 3 control lines (again my assumptions):
+
+    QR: the QC applies 12v if/when it is ready/available to do charging.
+    ... (The car responds by starting CAN communication, sending car requirements.)
+    ... (QC responds with charger capabilities.)
+
+    EC: the car pulls this line to ground to enable charging prestart testing.
+    ... After successful pre-charging tests...
+
+    BR, the QC connects this line to ground to participate in closing the Battery Relay.
+    ... The car closes the Battery Relay to "expose" the car's battery pack HV leads.
+    ... (The car requests current, in amps.)
+    ... (The QC "follows" the requests, and reports its status.)
+   
+
