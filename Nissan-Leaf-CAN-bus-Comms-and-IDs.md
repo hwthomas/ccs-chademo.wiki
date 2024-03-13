@@ -49,7 +49,7 @@ For a specific example, see [here](https://mynissanleaf.com/threads/leaf-canbus-
 
 ### Leaf CAN-buses  
 
-The messages on the LEAF EV CAN bus seem to be all repeating/periodic... with 2, 10, or 100 repetitions per second.  
+The messages on the Leaf EV-CAN bus seem to be all repeating/periodic... with 2, 10, or 100 repetitions per second.  
 
 The LEAF appears to use "standard" 11-bit CAN frames exclusively. (no 29-bit extended frames)  
 So the Identifiers could range from 0 to 0x7FF  
@@ -85,18 +85,6 @@ These are every 100ms:
     ID 56E: 1 86
     ID 5BF: 8 000000003800001B  
 
-And these are slower.. 500ms:  
-
-    ID 5B9: 5 585A60F028
-    ID 5BC: 8 3A812B3EC80620F0
-    ID 5C0: 8 C0787CF2C8D80000  
-  
-And, that's really it.. these are all the messages on the EV BUS while driving.  
-Only 22 messages of 8 bytes or less  
-Further, we know most or all of the functions on the bus from the LAN chapter.  
-As far as reverse-engineering goes, this isn't a long shot... or Legendary Difficulty  
-
-This extract is from Mini-QC Rapid Charger forum page 20 - 
 And these are slower.. 500ms:  
 
     ID 5B9: 5 585A60F028
