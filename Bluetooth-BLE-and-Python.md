@@ -10,7 +10,8 @@ The information about BLE (Bluetooth Version 4.0+), which is somewhat different 
   
 The LELink2 uses a Texas CC2541 chip (which implements the standard HM-10 BLE module) to expose a serial peripheral with a proprietary connectivity service:-  
   
-UUID: 0000ffe0-0000-1000-8000-00805f9b34fb that enables bidirectional comms between the module and any 'central device' (eg RPi4b) connected to it.
+UUID: 0000ffe0-0000-1000-8000-00805f9b34fb  
+that enables bidirectional comms between the module and any 'central device' (eg RPi4b) connected to it.
 
 This service defines a single characteristic:-  
 UUID: 0000ffe1-0000-1000-8000-00805f9b34fb that stores 20 bytes of unformatted data.  
