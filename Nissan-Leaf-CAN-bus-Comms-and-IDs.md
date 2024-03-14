@@ -24,7 +24,7 @@ The ISO-TP defines four frame types:
 | Flow control frame (FC) |  3   |  The response from the receiver, acknowledging a First-frame segment      |
 
 
-For a specific example, see [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-26#post-558804) for details - also page 27, Mon Oct 28 2019 of LEAF CANbus decoding (Open Discussion)
+For a specific example, see [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-26#post-558804) for details - also pages 24-27, (Sep 26 2018 - Mon Oct 28) 2019 of LEAF CANbus decoding (Open Discussion)
 
     Query: 743# 02 21 19 FF FF FF FF FF
     Reply: 763# 05 61 19 00 5D 6A FF FF  
