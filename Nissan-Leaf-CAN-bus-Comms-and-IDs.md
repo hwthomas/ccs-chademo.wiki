@@ -145,56 +145,57 @@ Apparently this is the sequence of operation (guesses) :
     ... (The car requests current, in amps.)
     ... (The QC "follows" the requests, and reports its status.)
 
-Setup commands for ELM327
+### Setup commands for ELM327
 
-# End-of-line: 0x0D
-# OK0x0D0D> will be returned after each command unless otherwise noted
-# Turn on echo
-ATE1
-# Reset
-ATZ
->0xFC
->0x0D0D
->ELM327 v1.5
->
-# Turn off echo
-ATE0
-# Turn off linefeeds
-ATL0
-# Information
-ATI
->ELM327 v1.5
-# Sets the protocol to ISO 15765-4 CAN (11 bit ID, 500 kbaud)
-ATSP6
-# Turns on headers in the responses
-ATH1
-# Turns off spaces in the output
-ATS0
-# Turns off automatic formatting of CAN messages, allowing for raw CAN data to be seen
-ATCAF0
-# Read 12V battery voltage
-ATRV
->14.5V
-# Sets the header for subsequent messages to 797 (Vehicle Control Module/VCM)
-ATSH797
-# Sets the Flow Control header to VCM, preparing the device for sending flow control frames to VCM.
-ATFCSH797
-# Sets the Flow Control data to "30 00 00". "30" is the Flow Control frame type indicating "Continue to Send", and "00 00" specifies no separation time between frames.
-ATFCSD300000
-# Sets the Flow Control mode to 1, which means the ELM327 will send a flow control frame before starting the transmission of data frames.
-ATFCSM1
-# ???Appears to be a request for data. The "02" is the length, but the rest is not covered in the data documentation
-0210C0
-# The below response is from the VCM (VCM response ID is 79A)
-# No idea what it is though
->79A0250C00000000000
-# Power switch status
-03221304
-# data[4]%128 == 0? The car was actually turned on here, soooo???
->79A0562130408FE0000
-# Gear position
-03221156
-# data[4]==1 => park
->79A0462115601000000
+    # End-of-line: 0x0D
+    # OK0x0D0D> will be returned after each command unless otherwise noted
+    # Turn on echo
+    ATE1
+    # Reset
+    ATZ
+    >0xFC
+    >0x0D0D
+    >ELM327 v1.5
+    >
+    # Turn off echo
+    ATE0
+    # Turn off linefeeds
+    ATL0
+    # Information
+    ATI
+    >ELM327 v1.5
+    # Sets the protocol to ISO 15765-4 CAN (11 bit ID, 500 kbaud)
+    ATSP6
+    # Turns on headers in the responses
+    ATH1
+    # Turns off spaces in the output
+    ATS0
+    # Turns off automatic formatting of CAN messages, allowing for raw CAN data to be seen
+    ATCAF0
+    # Read 12V battery voltage
+    # Sets the header for subsequent messages to 797 (Vehicle Control Module/VCM)
+    ATSH797
+    # Sets the Flow Control header to VCM, preparing the device for sending flow control frames to VCM.
+    ATFCSH797
+    # Sets the Flow Control data to "30 00 00". "30" is the Flow Control frame type indicating "Continue to Send", and "00 00" specifies no 
+    separation time between frames.
+    ATFCSD300000
+    # Sets the Flow Control mode to 1, which means the ELM327 will send a flow control frame before starting the transmission of data 
+    frames.
+    ATFCSM1
+    # ???Appears to be a request for data. The "02" is the length, but the rest is not covered in the data documentation
+    0210C0
+    # The below response is from the VCM (VCM response ID is 79A)
+    # No idea what it is though
+    >79A0250C00000000000
+    # Power switch status
+    03221304
+    # data[4]%128 == 0? The car was actually turned on here, soooo???
+    >79A0562130408FE0000
+    # Gear position
+    03221156
+    # data[4]==1 => park
+    >79A0462115601000000
+  
    
 
