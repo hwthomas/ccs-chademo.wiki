@@ -19,10 +19,6 @@ One more step, before we can use the Waveshare RS485/CAN hat as a SocketCAN inte
 
 Go to section Interface Options → SPI and select Yes to enable the SPI interface, and reboot.
 
-Run the following command to list all CAN devices that the Linux kernel detected:
-
-  ``ip addr | grep "can"``  
-
 Before our Raspberry PI can bring the can0 SocketCAN network interface in the UP state, we need to first load the SocketCAN related kernel modules. Open up the terminal again and run these commands:
 
     sudo modprobe can
