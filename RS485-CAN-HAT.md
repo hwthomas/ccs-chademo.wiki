@@ -5,7 +5,7 @@ The Waveshare RS485/CAN hat attaches to the 40-pin GPIO connector on your Raspbe
 
 The Linux kernel of the Raspberry PI operating system can handle a CAN device, based on the Microchip MCP2515. We just need to enable it with the help of a device tree overlay. Assuming that your Raspberry PI is all booted up, run the following command to edit the config.txt file in the boot partition:
 
-  ``sudo nano /boot/config.txt``  
+  ``sudo nano /boot/config.txt  (or possibly /boot/firmware/config.txt)``  
 
 Add this line to the file:
 
