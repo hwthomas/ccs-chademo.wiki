@@ -17,7 +17,7 @@ One more step, before we can use the Waveshare RS485/CAN hat as a SocketCAN inte
 
   ``sudo raspi-config``  
 
-Go to section Interface Options → SPI and select Yes to enable the SPI interface.
+Go to section Interface Options → SPI and select Yes to enable the SPI interface, and reboot.
 
 Run the following command to list all CAN devices that the Linux kernel detected:
 
