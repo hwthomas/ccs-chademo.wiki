@@ -21,4 +21,15 @@ When the module wants to send data, it sends a notification to the 'central devi
   
 ### Sending arbitrary CAN messages using the ELM327  
 
-Although ELM Electronics is no longer in business, OBD-II chips to their open-sourced specification are still being produced, and information and applications notes are still available on the web as [ELM Application Notes](https://www.elmelectronics.com/appnotes.html).  In order to obtain information from the Nissan Leaf Li-Ion Battery Controller (LBC) with active multi-message queries as described in [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view), the most important details can be found in [Application Note AN07](https://www.elmelectronics.com/AppNotes/AppNote07.pdf) 
+Although ELM Electronics is no longer in business, OBD-II chips to their open-sourced specification are still being produced, and information and applications notes are still available on the web as [ELM Application Notes](https://www.elmelectronics.com/appnotes.html).  In order to obtain information from the Nissan Leaf Li-Ion Battery Controller (LBC) with active multi-message queries as described in [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view), the most important details can be found in [Application Note AN07](https://www.elmelectronics.com/AppNotes/AppNote07.pdf)  
+
+### Install ***ble-serial*** package   
+
+The easiest way to use Bluetooth Low Energy (BLE) in Python is to import the [ble-serial](https://github.com/Jakeler/ble-serial) package.
+The current version of RPiOS (Debian 12 'bookworm') requires a virtual environment to be set up for external Python packages, and this can be done as follows (one possible way. Start in user's home directory)
+
+    mkdir ~/.venv                  # create hidden directory under ~/ for all virtual environments
+    python3 -m venv ~/.venv/ble    # create virtual environment ble
+    ln -s ~/.venv/ble/bin/activate ~/ble-env    # make link 'ble-env' to activate the environment  
+    
+    source ~/ble-env               # activate the environment from any other directory via link
