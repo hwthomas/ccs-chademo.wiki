@@ -81,7 +81,7 @@ Try-out the cooperation of Python with the EXI encoder/decoder:
 ```
 This should run some decoder/encoder tests and report in the end "Number of fails: 0".
 
-Copy the pyPlc.ini.template into the same directory where pyPlc.py is, and rename it to pyPlc.ini. Edit the settings in this file as you need.
+Copy the pyPlc/doc/pyPlc.ini.template into the same directory as pyPlc.py, and rename it to pyPlc.ini. Edit the settings in this file as you need.
 
 Make some files executable:
 ```
