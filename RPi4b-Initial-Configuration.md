@@ -5,7 +5,7 @@ Download the OS onto a clean 16Gb SD card using instructions from
 
 https://www.raspberrypi.com/software/operating-systems/
   
-Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is perhaps easiest to start with.
+Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is perhaps easiest to start with.  
 The GUI version comes with python3, Samba, etc already installed.
 
 In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi.
@@ -50,18 +50,26 @@ This should run without error and show the decoded/encoded data in the command w
 Check python version
     `python --version`
 
-Note: Pcap-ct requires Python >= 3.8
+Pcap-ct requires Python >= 3.8
+  
+Note: the current RPiOS (debian bookworm, Mar 2024) requires virtual environments to be set up for unmanaged python packages.  
+One possible way of doing this is as follows.  Start in home directory ~/  
 
+    mkdir ~/.venv                     # create hidden directory under ~/ for all virtual environments
+    python3 -m venv ~/.venv/py-env    # create virtual environment py-env
+    ln -s ~/.venv/ble/bin/activate ~/py-env    # make link 'py-env' to activate the environment  
+    
+    source ~/py-env                   # activate the environment from any other directory via link
+
+Activating a virtual environment changes the command prompt to show the active environment in parentheses, eg  
+
+``(py-env)myprompt$``  
+
+although this will not shown (even though assumed) in any command lines following  
+
+Install the python library for accessing the network interface.  Also for the superuser (otherwise the import pcap fails).  
 ```
 	cd $home/myprogs/pyPlc
-```
-
-Install the python library for accessing the network interface.
-Also for the superuser (otherwise the import pcap fails).  
-Note: the current RPiOS (debian bookworm, Mar 2024) requires a virtual environment to be set up for unmanaged python packages.  
-See note at the end of the [Bluetooth BLE and Python](https://github.com/hwthomas/ccs-chademo/wiki/Bluetooth-BLE-and-Python) section.
-
-```
 	python -m pip install --upgrade pcap-ct
 	sudo python -m pip install --upgrade pcap-ct
 ```
