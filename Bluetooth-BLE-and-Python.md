@@ -33,3 +33,9 @@ The current version of RPiOS (Debian 12 'bookworm') requires virtual environment
     ln -s ~/.venv/ble/bin/activate ~/ble-env    # make link 'ble-env' to activate the environment  
     
     source ~/ble-env               # activate the environment from any other directory via link
+    
+    pip3 install ble-serial        # install 'ble-serial' into (ble) virtual environment
+
+
+
+
