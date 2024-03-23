@@ -57,7 +57,9 @@ Note: Pcap-ct requires Python >= 3.8
 ```
 
 Install the python library for accessing the network interface.
-Also for the superuser (otherwise the import pcap fails).
+Also for the superuser (otherwise the import pcap fails).  
+Note: the current RPiOS (debian bookworm, Mar 2024) requires a virtual environment to be set up for unmanaged python packages.  
+See note at the end of the [Bluetooth BLE and Python](https://github.com/hwthomas/ccs-chademo/wiki/Bluetooth-BLE-and-Python) section.
 
 ```
 	python -m pip install --upgrade pcap-ct
