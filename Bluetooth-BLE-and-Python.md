@@ -25,17 +25,9 @@ Although ELM Electronics is no longer in business, OBD-II chips to their open-so
 
 ### Install ***ble-serial*** package   
 
-An easy way to use Bluetooth Low Energy (BLE) in Python is to import the [ble-serial](https://github.com/Jakeler/ble-serial) package.
-The current version of RPiOS (Debian 12 'bookworm') requires virtual environments to be set up for external Python packages, and this can be done as follows (one possible way. Start in home directory ~/ )
+The current version of RPiOS (Debian 12 'bookworm') requires virtual environments to be set up for external Python packages.  
+See notes under ***Python Installation checks*** in the [RPi4b Initial Configuration](https://github.com/hwthomas/ccs-chademo/wiki/RPi4b-Initial-Configuration) page for details of how to do this.  
+      
+An easy way to use Bluetooth Low Energy (BLE) in Python is to import the [ble-serial](https://github.com/Jakeler/ble-serial) package.  
 
-    mkdir ~/.venv                  # create hidden directory under ~/ for all virtual environments
-    python3 -m venv ~/.venv/ble    # create virtual environment ble
-    ln -s ~/.venv/ble/bin/activate ~/ble-env    # make link 'ble-env' to activate the environment  
-    
-    source ~/ble-env               # activate the environment from any other directory via link
-    
-    pip3 install ble-serial        # install 'ble-serial' into (ble) virtual environment
-
-
-
-
+``pip3 install ble-serial``  
