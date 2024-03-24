@@ -5,8 +5,7 @@ Download the OS onto a clean 16Gb SD card using instructions from
 
 https://www.raspberrypi.com/software/operating-systems/
   
-Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is perhaps easiest to start with.  
-The GUI version comes with python3, Samba, etc already installed.
+Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is perhaps easiest to start with, as it comes with python3, Samba, etc already installed.
 
 In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi.
 
