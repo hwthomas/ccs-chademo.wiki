@@ -52,11 +52,11 @@ Check python version
 Pcap-ct requires Python >= 3.8
   
 Note: the current RPiOS (debian bookworm, Mar 2024) requires virtual environments to be set up for unmanaged python packages.  
-One possible way of doing this is as follows.  Start in home directory ~/  
+One possible way of doing this is as follows. 
 
     mkdir ~/.venv                     # create hidden directory under ~/ for all virtual environments
     python3 -m venv ~/.venv/py-env    # create virtual environment py-env
-    ln -s ~/.venv/ble/bin/activate ~/py-env    # make link 'py-env' to activate the environment  
+    ln -s ~/.venv/py-env/bin/activate ~/py-env    # make link 'py-env' to activate the environment  
     
     source ~/py-env                   # activate the environment from any other directory via link
 
@@ -64,7 +64,7 @@ Activating a virtual environment changes the command prompt to show the active e
 
 ``(py-env)myprompt$``  
 
-although this will not shown (even though assumed) in any command lines following  
+although this will not be shown (even though assumed) in any command lines following  
 
 Install the python library for accessing the network interface.  Also for the superuser (otherwise the import pcap fails).  
 ```
@@ -96,6 +96,7 @@ Make some files executable:
 ```
     chmod 744 c55*
     chmod 744 pevNoGui.py
+    chmod 744 evseNoGui.py
     chmod 744 starter.sh
 ```
 
@@ -110,7 +111,7 @@ We should see how the EVSE and PEV are talking to each other.
 The access to the ethernet raw data requires sudo. To avoid this, the following setting may help:
 - Find out the path of python: `which python`. This gives something like /usr/bin/python
 - Find out the "real" name of the python. The above /usr/bin/python may be a link, but we need the location where it points to.
-`ls -al /usr/bin | grep python`. This shows e.g. that python is a link to python3, and python3 is a link to python3.9, and this is the real file.
+`ls -al /usr/bin | grep python`  This shows e.g. that python is a link to python3, and python3 is a link to python3.9, and this is the real file.
 - Give python the permission to access the raw ethernet traffic, e.g. `sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.9`
 (discussed in https://github.com/SmartEVSE/SmartEVSE-3/issues/25#issuecomment-1563519025)
 - When this was done, the `python pyPlc.py E` etc work without `sudo`.
