@@ -212,8 +212,12 @@ Solution ideas: https://stackoverflow.com/questions/5321380/disable-network-mana
 Further discussion:
 https://openinverter.org/forum/viewtopic.php?p=56434#p56434
 
-1. Setup a new connection in NetworkManager nmcli con add connection.interface-name eth0 type ethernet connection.id CCS
-2. This created a new /etc/NetworkManager/system-connections/ something
+1. Setup a new connection in NetworkManager  
+```
+    nmcli con add connection.interface-name eth0 type ethernet connection.id ccs
+```
+2. This creates a new `/etc/NetworkManager/system-connections/ccs.nmconnection`  
+
 3. Edit this file, to have
 ```
     [ipv4]
