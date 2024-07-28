@@ -27,26 +27,26 @@ Each CAN message occupies 8 bytes, of which the first is the Protocol Control In
 
 The lower nibble is used for differing information, depending on the frame type  
   
-For a specific example, see [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-26#post-558804) for details (copied below) - also pages 25-27 (Sep 8 2018 - Dec 9 2019) of [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-27)
+For a specific example, see [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-26#post-558804) for details (copied below, but updated for Tekna+) - also pages 25-27 (Sep 8 2018 - Dec 9 2019) of [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-27)
 
-    Query: 743# 02 21 19 FF FF FF FF FF
-    Reply: 763# 05 61 19 00 5D 6A FF FF  
+    Query: 743# 03 22 0E 01 FF FF FF FF
+    Reply: 763# 06 63 0E 01 00 64 6C FF  
  
     0x743 is the query address for the instrument cluster
-    The first data byte 02 is the ISO-TP header:
+    The first data byte 03 is the ISO-TP header:
     - 0 in the upper 4 bits means that this is a single ISO-TP packet
-    - 2 in the lower 4 bits means there are two UDS data bytes (21 19):
-    - - 21 is the UDS service ID "Read data by local ID", which takes one parameter
-    - - 19 is the local ID, which the instrument cluster interprets as odometer.
+    - 3 in the lower 4 bits means there are 3 UDS data bytes (22 0E 01):
+    - - 22 is the UDS service ID "Read data by local ID", which takes one 2-byte parameter
+    - - 0E 01 is the local ID, which the instrument cluster interprets as odometer in miles, as per car settings.
     The remaining FF bytes are padding to 8 data bytes
 
-    0x763 is the reply address (for the instrument cluster)
-    The first byte 05 is the ISO-TP header:
+    0x763 is the reply address (from the instrument cluster)
+    The first byte 06 is the ISO-TP header:
     - 0 in the upper 4 bits means that this is a single ISO-TP packet
-    - 5 in the lower 4 bits means there are five UDS data bytes (61 19 00 5D 6A)
-    - - 61 19 is the same as in the query, with 0x40 added to the service ID to indicate it is a reply.
+    - 6 in the lower 4 bits means there are 6 UDS data bytes (63 0E 01 00 64 6C) FF FF is padding to 8 bytes
+    - - 0E 01 is the same as in the query, with 0x41 added to the service ID to indicate it is a reply.
 
-    - - 005D6A is the odometer reading (which converts to 23,914 decimal).
+    - - 00 64 6C is the odometer reading in hex (which converts to 25708 )
     The remaining FF bytes are padding to 8 data bytes  
   
 
