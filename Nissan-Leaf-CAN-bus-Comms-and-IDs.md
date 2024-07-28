@@ -43,7 +43,7 @@ For a specific example, see [here](https://mynissanleaf.com/threads/leaf-canbus-
     0x763 is the reply address (from the instrument cluster)
     The first byte 06 is the ISO-TP header:
     - 0 in the upper 4 bits means that this is a single ISO-TP packet
-    - 6 in the lower 4 bits means there are 6 UDS data bytes (63 0E 01 00 64 6C) FF FF is padding to 8 bytes
+    - 6 in the lower 4 bits means there are 6 UDS data bytes (63 0E 01 00 64 6C)
     - - 0E 01 is the same as in the query, with 0x41 added to the service ID to indicate it is a reply.
 
     - - 00 64 6C is the odometer reading in hex (which converts to 25708 )
