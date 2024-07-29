@@ -7,7 +7,7 @@ As I have a Nissan Leaf Tekna+ (ZE1+ 2020) that is what is considered here.
 As a start, see github repo by DalaTheGreat at https://github.com/dalathegreat/leaf_can_bus_messages  
 and the document referenced in it as [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view) which describes the __request/reply__ mechanism used by Nissan (specifically CAN-bus Id's 0x79B/0x7BB for the Li-Ion Battery Controller) .
 
-There is also a lot of historical information at the MyNissanLeaf forums [LEAF CANbus decoding](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/) and [Active EV-CAN sampling](https://mynissanleaf.com/viewtopic.php?f=44&t=11676) from which much of the following information is gleaned. Much of this information is from the early days of investigating the Nissan CAN-bus messages, and (although fascinating) is spread over a great many forum pages, which can be very time-consuming to read.
+There is also a lot of historical information at the MyNissanLeaf forums [LEAF CANbus decoding](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/) and [Active EV-CAN sampling](https://mynissanleaf.com/viewtopic.php?f=44&t=11676) from which much of the following information is gleaned. Much of this information is from the early days of investigating the Nissan CAN-bus messages, and (although fascinating) is spread over a great many forum pages, which is very time-consuming to read.
 
 ### Active Multi-message queries  
 
@@ -26,10 +26,8 @@ Each CAN message occupies 8 bytes, of which the first is the Protocol Control In
 | Flow control frame (FC) |  3   |  The response from the receiver, acknowledging a First-frame segment      |
 
 The lower nibble is used for differing information, depending on the frame type  
-  
-For specific examples, see [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-26#post-558804) and [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-27) for details.  
-
-The example below is for the Leaf Tekna+ (2020) for the odometer reading in miles. 
+    
+The example below is for the Leaf Tekna+ (2020) for the odometer reading in miles (or perhaps in the units to which the car is set. It does __not__ appear to be always in kilometers, as stated in various places)  See [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view) for the query definition.
 
     Query: 743# 03 22 0E 01 FF FF FF FF
     Reply: 763# 06 63 0E 01 00 64 6C FF  
@@ -51,55 +49,19 @@ The example below is for the Leaf Tekna+ (2020) for the odometer reading in mile
     - - 00 64 6C is the odometer reading in hex (which converts to 25708 )
     The remaining FF bytes are padding to 8 data bytes  
   
+Another multi-message query which can be readily checked is the car's VIN# from the VCM controller :-
+
+    0797 8 02 21 81 00 00 00 00 00 request (with flow control set accordingly)  
+    with reply on 79A:- 
+    10 15 61 81 53 4A 4E 46
+    21 41 41 5A 45 31 55 30
+    22 31 31 -- -- -- -- --
+
+    stripping off the sequence bytes (10, 21, 22, etc) the VIN# in hex is  
+    53 4A 4E 46 41 41 5A 45 31 55 30 31 31 -- -- etc, which is 'SJNFAAZE1U011 ...' in UTF-8
 
 ### Leaf CAN-buses  
 
-The messages on the Leaf EV-CAN bus seem to be all repeating/periodic... with 2, 10, or 100 repetitions per second.  
-
-The LEAF appears to use "standard" 11-bit CAN frames exclusively. (no 29-bit extended frames)  
-So the Identifiers could range from 0 to 0x7FF  
-Along with the Identifier, the LEAF attaches one to eight bytes of payload data  
-I haven't seen any RTR transmissions (a special case), with ID and length but no data,  
-but my equipment could be missing those altogether.
-
-Putting the messages into groups, there are the highest-frequency ones, which appear every 10ms:  
-
-    ID 11A: 8 11800055400002CB 
-    ID 1D4: 8 F707000200066061 
-    ID 1DA: 8 0F000000000083AE 
-    ID 1DB: 8 0020C1EA00000080 
-    ID 1DC: 8 6E07BFFD0CCCD05D 
-    ID 1F2: 8 68646000003F0002  
-
-This one message appears every 20ms:  
-
-    ID 284: 8 0000000000009319  
-
-These are every 100ms:  
-
-    ID 380: 8 0204202100000028 
-    ID 50A: 6 0601001F0000 
-    ID 50B: 6 000000000000 
-    ID 50C: 6 000000005DC8 
-    ID 54A: 8 3C00700F0000006E
-    ID 54B: 8 0008800004000001
-    ID 54C: 8 FFFF000000F8FF00
-    ID 54F: 8 420000000B800829
-    ID 55A: 8 005445005F4382F0
-    ID 55B: 8 C8C0AA00BAC0218B
-    ID 56E: 1 86
-    ID 5BF: 8 000000003800001B  
-
-And these are slower.. 500ms:  
-
-    ID 5B9: 5 585A60F028
-    ID 5BC: 8 3A812B3EC80620F0
-    ID 5C0: 8 C0787CF2C8D80000  
-  
-And, that's really it.. these are all the messages on the EV BUS while driving.  
-Only 22 messages of 8 bytes or less  
-Further, we know most or all of the functions on the bus from the LAN chapter.  
-As far as reverse-engineering goes, this isn't a long shot... or Legendary Difficulty  
 
 This extract is from Mini-QC Rapid Charger forum page 20 - 
 
