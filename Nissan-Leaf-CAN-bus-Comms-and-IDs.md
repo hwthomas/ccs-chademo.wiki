@@ -27,7 +27,9 @@ Each CAN message occupies 8 bytes, of which the first is the Protocol Control In
 
 The lower nibble is used for differing information, depending on the frame type  
   
-For a specific example, see [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-26#post-558804) for details (copied below, but updated for Tekna+) - also pages 25-27 (Sep 8 2018 - Dec 9 2019) of [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-27)
+For specific examples, see [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-26#post-558804) and [here](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/page-27) for details.  
+
+The example below is for the Leaf Tekna+ (2020) for the odometer reading in miles. 
 
     Query: 743# 03 22 0E 01 FF FF FF FF
     Reply: 763# 06 63 0E 01 00 64 6C FF  
