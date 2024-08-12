@@ -67,12 +67,12 @@ For example, sending the following request to the instrument controller:-
     Query: 743# 02 21 19 FF FF FF FF FF (incorrectly thought to be the odometer query) gave :-
     Reply: 763# 03 7F 21 11 FF FF FF FF  
 
-    The first byte 06 is the ISO-TP header:
+    The first byte 03 is the ISO-TP header:
     - 0 in the upper 4 bits means that this is a single ISO-TP packet
     - 3 in the lower 4 bits means there are 3 UDS data bytes (7F 21 11)
     - 7F is the error indicator
     - 21 is the request that caused the error
-    - 11 is the error type code (currently not known in detail)
+    - 11 is the error type code (meaning is not known in more detail)
 
 ### Leaf CAN-buses  
 
