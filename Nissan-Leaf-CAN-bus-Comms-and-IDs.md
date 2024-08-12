@@ -40,14 +40,13 @@ The example below is for the Leaf Tekna+ (2020) for the odometer reading in mile
     - - 0E 01 is the local ID, which the instrument cluster interprets as odometer in miles, as per car settings.
     The remaining FF bytes are padding to 8 data bytes
 
-    0x763 is the reply address (from the instrument cluster)
+    0x763 is the reply address from the instrument cluster
     The first byte 06 is the ISO-TP header:
     - 0 in the upper 4 bits means that this is a single ISO-TP packet
     - 6 in the lower 4 bits means there are 6 UDS data bytes (63 0E 01 00 64 6C)
     - - 0E 01 is the same as in the query, with 0x41 added to the service ID to indicate it is a reply.
-
-    - - 00 64 6C is the odometer reading in hex (which converts to 25708 )
-    The remaining FF bytes are padding to 8 data bytes  
+    - - 00 64 6C is the odometer reading in hex, which converts to 25,708 (decimal) miles
+    The remaining FF byte is padding to 8 data bytes  
   
 Another multi-message query which can be readily checked is the car's VIN# from the VCM controller :-
 
@@ -59,6 +58,21 @@ Another multi-message query which can be readily checked is the car's VIN# from 
 
     stripping off the sequence bytes (10, 21, 22, etc) the VIN# in hex is  
     53 4A 4E 46 41 41 5A 45 31 55 30 31 31 -- -- etc, which is 'SJNFAAZE1U011 ...' in UTF-8
+
+**Error replies**  
+
+If the query is not recognised by the particular controller, an error rely will be sent back  
+For example, sending the following request to the instrument controller:-
+
+    Query: 743# 02 21 19 FF FF FF FF FF (incorrectly thought to be the odometer query) gave :-
+    Reply: 763# 03 7F 21 11 FF FF FF FF  
+
+    The first byte 06 is the ISO-TP header:
+    - 0 in the upper 4 bits means that this is a single ISO-TP packet
+    - 3 in the lower 4 bits means there are 3 UDS data bytes (7F 21 11)
+    - 7F is the error indicator
+    - 21 is the request that caused the error
+    - 11 is the error type code (currently not known in detail)
 
 ### Leaf CAN-buses  
 
