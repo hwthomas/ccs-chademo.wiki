@@ -44,13 +44,8 @@ Test the EXI decoder/encoder
 ```
 This should run without error and show the decoded/encoded data in the command window.
 
-## Python installation checks ##
+## Python Virtual environments
 
-Check python version
-    `python --version`
-
-Pcap-ct requires Python >= 3.8
-  
 Note: the current RPiOS (debian bookworm, Mar 2024) requires virtual environments to be set up for unmanaged python packages.  
 One possible way of doing this is as follows. 
 
@@ -64,7 +59,15 @@ Activating a virtual environment changes the command prompt to show the active e
 
 ``(py-env)myprompt$``  
 
-although this will not be shown (even though assumed) in any command lines following  
+although this will not be shown (even though assumed) in any command lines below  
+
+## Python installation checks ##
+
+Check python version
+    `python --version`
+
+Pcap-ct requires Python >= 3.8
+  
 
 Install the python library for accessing the network interface.  Also for the superuser (otherwise the import pcap fails).  
 ```
