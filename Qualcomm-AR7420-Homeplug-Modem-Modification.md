@@ -1,4 +1,4 @@
-See openinverter forum https://openinverter.org/forum/viewtopic.php?p=37085#p37085 and the openinverter wiki: https://openinverter.org/wiki/CCS_EVCC_using_AR7420
+See openinverter forum https://openinverter.org/forum/viewtopic.php?p=37079#p37079 and the openinverter wiki: https://openinverter.org/wiki/CCS_EVCC_using_AR7420
 
 Quick start / overview
 Modify a PLC adaptor hardware, that it runs on battery
