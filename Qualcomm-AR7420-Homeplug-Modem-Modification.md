@@ -3,7 +3,7 @@ See openinverter forum https://openinverter.org/forum/viewtopic.php?p=37079#p370
 
 Quick start / overview  
 
-Modify a TP-Link TL-PA4010 modem as above, so that it runs on battery - (5v to 12v seems to be OK)    
+Modify a TP-Link TL-PA4010 modem as above (and especially //http://www.helicopting.de/), so that it runs on battery - (5v to 12v works OK)    
 Modify the configuration of the PLC adaptor, that it supports HomePlug Green Phy including the SLAC.
 Install wireshark to view the network traffic
 Optional: Install the Plugin for Wireshark from https://github.com/geynis/v2g-ws-dissectors, to decode the V2GTP. This does NOT decode the EXI itself.
