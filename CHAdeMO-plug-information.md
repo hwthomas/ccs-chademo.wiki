@@ -46,12 +46,12 @@ Pin 2  SS1  Start/Stop from charger
 Pin 3  N/C  No connection   
 Pin 4  DCP   
   
-Pin 5  DC-  400v charge -ve 
-Pin 6  DC+  400v charge +ve  
+Pin 5  DC-  400v charge -ve   
+Pin 6  DC+  400v charge +ve    
 
 Pin 7   
 Pin 8   
-Pin 0   
+Pin 9      
 Pin 10   
 
 
