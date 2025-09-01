@@ -29,16 +29,23 @@ I have created a way to build the pins that are good up to 50amps with a 2awg ca
 Another early discussion on a CHAdeMO charger...  
   
 https://mynissanleaf.com/threads/mini-qc-rapid-charger-rc-project-for-leaf-qc-port.13349/page-1  
-  (also referenced as ...  
-  ...The community collaboration is here: http://www.mynissanleaf.com/viewtopic.php?f=44&t=13349  
+  
+also referenced at http://www.mynissanleaf.com/viewtopic.php?f=44&t=13349  
 
+  
 
 ## CHAdeMO Connection details 
 
-Note that this view is of the CHAdeMO **Plug** as seen from the car (socket)
+Note that this view is of the CHAdeMO charger **Plug** as seen from the car (socket)
 
 ![CHAdeMO_connector.jpeg ](images/CHAdeMO_connector.jpeg)
+  
 
+Pin 1  FG   Ground (0v)   
+Pin 2  SS1  Start/Stop from charger   
+Pin 3  NC   No connection   
+Pin 4  DCP   
+  
 
 
 
