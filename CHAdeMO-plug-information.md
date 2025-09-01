@@ -43,9 +43,16 @@ Note that this view is of the CHAdeMO charger **Plug** as seen from the car (soc
 
 Pin 1  FG   Ground (0v)   
 Pin 2  SS1  Start/Stop from charger   
-Pin 3  NC   No connection   
+Pin 3  N/C  No connection   
 Pin 4  DCP   
   
+Pin 5  DC-  400v charge -ve 
+Pin 6  DC+  400v charge +ve  
+
+Pin 7   
+Pin 8   
+Pin 0   
+Pin 10   
 
 
 
