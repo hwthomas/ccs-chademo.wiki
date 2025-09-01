@@ -33,6 +33,12 @@ https://mynissanleaf.com/threads/mini-qc-rapid-charger-rc-project-for-leaf-qc-po
   ...The community collaboration is here: http://www.mynissanleaf.com/viewtopic.php?f=44&t=13349  
 
 
+CHAdeMO Connections
+
+![CHAdeMO_connector.jpeg ](images/CHAdeMO_connector.jpeg)
+
+
+
 
 
 
