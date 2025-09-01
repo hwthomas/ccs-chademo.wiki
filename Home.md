@@ -20,7 +20,7 @@ This Wiki is at (https://github.com/hwthomas/ccs-chademo.wiki)
 ### Bluetooth BLE, Python and ELM327  
 - [[Bluetooth BLE and Python]]  
   
-### CHAdeMO plug construction 
+### CHAdeMO plug construction and information
  - [[CHAdeMO plug information]]  
 
   
