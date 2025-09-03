@@ -9,21 +9,17 @@ After the plug is printed, the holes for the pins should be cleaned/drilled with
 
 The tips of the data pins are: digikey part number ED90409-ND (gold pins) are soldered onto the center of the rod using a jig.
 
-See this blog post for instructions for the data pins:  
-  
-here is the new link to the 1.5mm pin fabrication steps.
+See this new link to the 1.5mm pin fabrication steps:-  
 https://1drv.ms/u/s!Ah-wSazeIk6il1uwUCFKNesYAciV?e=4EBhFp
 
-power pins are here:
+9mm power pins are here:
 https://1drv.ms/u/s!Ah-wSazeIk6il1o7ojQ8hqimbJr_?e=BBUD0P
 
 entire assembly is here
 https://1drv.ms/u/s!Ah-wSazeIk6il1yQpJV3vVhzOeBR?e=4ZLSuz  
   
-The power pins have been much more challenging to obtain, they are 9.0mm nominal with a tolerance of +0.0 -0.1mm
-
-I have created a way to build the pins that are good up to 50amps with a 2awg cable. (overkill for ampacity, but good for sinking heat) Details and part numbers are here:  (these are the r4 pins)
-(see new link above)  
+The power pins are 9.0mm nominal with a tolerance of +0.0 -0.1mm  
+   
 "
 
 Another early discussion on a CHAdeMO charger...  
@@ -31,9 +27,9 @@ Another early discussion on a CHAdeMO charger...
 https://mynissanleaf.com/threads/mini-qc-rapid-charger-rc-project-for-leaf-qc-port.13349/page-1  
   
 also referenced at http://www.mynissanleaf.com/viewtopic.php?f=44&t=13349  
-
   
-
+  
+  
 ## CHAdeMO Connection details 
 
 Note that this view is of the CHAdeMO charger **Plug** as seen from the car (socket)
@@ -42,17 +38,17 @@ Note that this view is of the CHAdeMO charger **Plug** as seen from the car (soc
   
 
 Pin 1  FG   Ground (0v)   
-Pin 2  SS1  Start/Stop from charger   
+Pin 2  SS1  Charge sequence start (+12v) from charger to vehicle   
 Pin 3  N/C  No connection   
-Pin 4  DCP   
+Pin 4  DCP  vehicle permits charge by grounding pin 4 from charger 
   
 Pin 5  DC-  400v charge -ve   
 Pin 6  DC+  400v charge +ve    
 
-Pin 7   
-Pin 8   
-Pin 9      
-Pin 10   
+Pin 7  Proximity detection (plug/charger grounds pin 7 from vehicle)   
+Pin 8  CAN-High between charger and vehicle 
+Pin 9  CAN-Low  between charger and vehicle    
+Pin 10 SS2  Charge sequence: all checks complete and ready to charge    
 
 
 
