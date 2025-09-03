@@ -47,7 +47,7 @@ Pin 6  DC+  400v charge +ve
 
 Pin 7  Proximity detection (plug/charger grounds pin 7 from vehicle)   
 Pin 8  C-H  CAN bus High     
-Pin 9  C-L  Can bus Low      
+Pin 9  C-L  CAN bus Low      
 Pin 10 SS2  Charge sequence: checks complete; ready to start charge    
 
 
