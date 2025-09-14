@@ -1,6 +1,9 @@
 ## CHAdeMO charging sequence ##   
-Based on from drawing ![ CHAdeMO_Fig4.png ](images/CHAdeMO_Fig4.png) in the images folder   
-Signal names refer to drawing ![ CHAdeMO_Fig5.png ](images/CHAdeMO_Fig5.png)  
+  
+Signal names in the CHAdeMO sequence refer to this drawing in the images folder  
+
+ ![ CHAdeMO_Fig5.png ](images/CHAdeMO_Fig5.png)  
+  
 
 ### CCS Charger requirements ###   
 
