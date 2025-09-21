@@ -1,6 +1,6 @@
 ### CCS2 Charger interface ###   
   
-A CCS2 to CHAdeMO adapter needs to face both the CCS2 charger __and__ the CHAdeMO car, and provide the CHAdeMO analogue sequence signals to convince the car that charging can go ahead.  See https://openinverter.org/forum/viewtopic.php?p=59932#p59932 for CCS1/CCS2 differences, but here only the CCS2 interface is considered.  
+A CCS2 to CHAdeMO adapter needs to face both the CCS2 charger __and__ the CHAdeMO car, and provide the CHAdeMO analogue sequence signals to convince the car that charging can go ahead. See https://openinverter.org/forum/viewtopic.php?p=59932#p59932 for CCS1/CCS2 differences, but here only the CCS2 interface is considered.  
   
 __CP signalling:__ within the CCS2 charger, the ControlPilot (CP) will be pulled to +12V through 1k ohms ready for the car to be connected,and this connection first commons the GND (0v) of car and charger.
 
