@@ -13,4 +13,59 @@ In a __CCS2 to CHAdeMO adapter__, pulling CP to <9v must be done with  a diode a
 Signal names in the CHAdeMO sequence refer to this drawing in the images folder  
 
 ![ CHAdeMO_Fig5.png ](images/CHAdeMO_Fig5.png)  
+   
+__CHAdeMO sequence__
+   
+   
+'''  
+  
+CHARGER	(EVSE)                                          VEHICLE (EV)
+~~~~~~~~~~~~~~                                                  ~~~~~~~~~~~~
+Insert charger plug into EV socket
+connecting EVSE& EV Gnds (0v) via pin 1
+ 
+Charger pulls pin 7 to 0v                       =>        EV recognises connection (h ON) and
+                                                          disables power train while connected
+Start-of charge signal (d1 ON, +12v to pin 2)   =>        Recognize start-of-charging (f ON)
+
+Compatibility check                             <=        EV transmits battery parameters: 
+                                                          eg Max voltage to stop charging,
+                                                          LBC voltage (now), total battery
+                                                          capacity, etc via QC-CAN bus
+
+Transmit charger parameters. Maximum		=>	Compatibility check: Calculate
+output voltage, max current, etc.			max charging time (for info) ...
+								... then
+
+							Send charge-enable signal to EVSE
+Recognize charge-enable signal (j ON) 		<=	(k pulls pin 4 to 0v, turning j ON)
+Lock connector and perform insulation test
+Charging-ready signal (d2 ON, 0v to pin 10)	=>	Recognize charging-ready signal (g ON)
+							Close EV contactor relay, then...
+
+------------------------------------ Charging Current Control Loop --------------------------
+
+							Check battery (temperature, etc)
+Set requested Output current			<=	Request charge current value every
+							100mS via CAN bus
+						=>	Check input current and error signal 
+---------------------------------------------------------------------------------------------
+								   Until...
+							Battery voltage reaches EV max value,
+							which will terminate charging by...
+
+						<=	Send zero current request signal
+Read zero current request from CAN bus			via CAN bus
+Set zero output current				=>	Confirm zero input current
+							Open EV contactor relay
+
+Recognize charging stop (j OFF)			<=	Send charging-stop signal (k OFF)
+Terminate charging process (d1, d2 OFF)		=>	Recognise end (f & g off)
+
+Charging sequence complete.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+'''  
+
   
