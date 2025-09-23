@@ -1,8 +1,8 @@
 ### CCS2 Charger interface ###   
   
-A CCS2 to CHAdeMO adapter needs to face both the CCS2 charger __and__ the CHAdeMO car, and provide the CHAdeMO analogue sequence signals to convince the car that charging can go ahead. See https://openinverter.org/forum/viewtopic.php?p=59932#p59932 for CCS1/CCS2 differences, but here only the CCS2 interface is considered.  
+A __CCS2 to CHAdeMO adapter__ needs to face both the __CCS2 charger__ __and__ the __CHAdeMO car__, and provide the CHAdeMO analogue sequence signals to convince the car that charging can go ahead. See https://openinverter.org/forum/viewtopic.php?p=59932#p59932 for CCS1/CCS2 differences, but here only the CCS2 interface is considered.  
   
-__CP signalling:__ within the CCS2 charger, the ControlPilot (CP) will be pulled to +12V through 1k ohms ready for the car to be connected,and this connection first commons the GND (0v) of car and charger.
+__CP signalling:__ within the __CCS2 charger__, the ControlPilot (CP) is pulled to +12V through 1k ohms ready for the car to be connected via the adapter,and this commons the GND (0v) of the __CCS2 Charger__  (PE, pin 5) and the __CHAdeMO car__ (FG, pin 1).
 
 A __CCS2 car__ has a diode in series with 2.74k between CP and Gnd, so a 1k resistor to +12v from CP gives 8.28v  at CP (ie <9v, State B), which signals to the charger that communication should start with the car using the HomePlug protocol.  The charger then provides a PWM with 1kHz 5% width, plus and minus 12V amplitude via a 1k ohm series resistor, and this 5% PWM signals to a __CCS2 car__ that it should start responding to the charger on HomePlug.
 
@@ -37,10 +37,10 @@ output voltage, max current, etc.                        max charging time (for 
                                                          Send charge-enable signal to EVSE
 Recognize charge-enable signal (j ON)          <=        (k pulls pin 4 to 0v, turning j ON)
 Lock connector and perform insulation test
-Charging-ready signal (d2 ON, 0v to pin 10)    =>        Recognize charging-ready signal (g ON)
+Charging-ready signal (d2 ON, 0v to pin 10)    =>        Recognize Charging-ready signal (g ON)
                                                          Close EV contactor relay, then...
 
------------------------------------- Charging Current Control Loop --------------------------
+------------------------------------ Charging Current Control Loop ----------------------------
 
                                                          Check battery (temperature, etc)
 Set requested Output current                   <=        Request charge current value every
@@ -63,7 +63,11 @@ Charging sequence complete.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ```
-   
+__Notes__  
+  
+The 12v power to operate the car's 400v contactors is normally supplied by the CHAdeMO charger via the +12v 'Start-of-charge' signal through pin 2.  Typically this is of the order of 1-2 amps, and is not available from a CCS2 charger, which can only supply a low power +/- 12v PWM signal to the car to indicate the start of HomePlug protocol communications.  Consequently, a suitable 12v power supply is required for a CCS2-CHAdeMO adapter to operate the car's contactors.  The 0v return current flows via the 'Charging-ready' signal through pin 10 when the charger has completed its ground and insulation tests.  
+  
+
   
 **References**    
   
