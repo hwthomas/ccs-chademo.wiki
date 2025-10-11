@@ -4,7 +4,7 @@ A __CCS2 to CHAdeMO adapter__ needs to face both the __CCS2 charger__ __and__ th
   
 __CP signalling:__ within the __CCS2 charger__, the ControlPilot (CP) is pulled to +12V through 1k ohms ready for the car to be connected via the adapter,and this commons the GND (0v) of the __CCS2 Charger__  (PE, pin 5) and the __CHAdeMO car__ (FG, pin 1).
 
-A __CCS2 car__ has a diode in series with 2.74k between CP and Gnd, so a 1k resistor to +12v from CP gives 8.28v  at CP (ie <9v, State B), which signals to the charger that communication should start with the car using the HomePlug protocol.  The charger then provides a PWM with 1kHz 5% width, plus and minus 12V amplitude via a 1k ohm series resistor, and this 5% PWM signals to a __CCS2 car__ that it should start responding to the charger on HomePlug.
+A __CCS2 car__ has a diode in series with 2.74k between CP and Gnd, so a 1k resistor to +12v from CP gives +8.28v  at CP (ie +9v, State B), which signals to the charger that communication should start with the car using the HomePlug protocol.  The charger then provides a PWM with 1kHz 5% width, plus and minus 12V amplitude via a 1k ohm series resistor, and this 5% PWM signals to a __CCS2 car__ that it should start responding to the charger on HomePlug.
 
 In a __CCS2 to CHAdeMO adapter__, pulling CP to <9v must be done with  a diode and 2.74k resistor to 0v, then a HomePlug modem in conjunction with the pyPLC CCS2 sequence must respond to the HomePlug comms from the charger.  At a suitable point in this sequence the __CHAdeMO car__ must query the charging parameters via CAN-bus in order to start the charging loop correctly.
   
