@@ -46,8 +46,8 @@ This should run without error and show the decoded/encoded data in the command w
 
 ## Python Virtual environments
 
-Note: the current RPiOS (debian bookworm, Mar 2024) requires virtual environments to be set up for unmanaged python packages.  
-One possible way of doing this is as follows. 
+Note: the current RPiOS (debian bookworm, Oct 2025) requires virtual environments to be set up for unmanaged python packages.  
+One possible (and convenient) way of doing this is as follows. 
 
     mkdir ~/.venv                     # create hidden directory under ~/ for all virtual environments
     python3 -m venv ~/.venv/py-env    # create virtual environment py-env
