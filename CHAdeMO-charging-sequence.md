@@ -74,3 +74,5 @@ The CHAdeMO interface has 2 interlock signals, Charge-enable (pin 4) and Connect
   
 1.  (https://www.scribd.com/document/839117905/Design-and-implementation-of-a-CHAdeMO-Interface-on-board-vehicle-for-vehicle-to-grid)  
   
+2.  (https://support.industry.siemens.com/cs/attachments/109779961/FB_CHAdeMO_en-US_20210118AB.pdf)
+  
