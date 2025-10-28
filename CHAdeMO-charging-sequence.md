@@ -34,8 +34,8 @@ Compatibility check                             <=       EV transmits battery pa
 Transmit charger parameters. Maximum           =>        Compatibility check: Calculate
 output voltage, max current, etc.                        max charging time (for info) ...
                                                              ... then...
-                                                         Send charge-enable signal to EVSE
-Recognize charge-enable signal (j ON)          <=        (k pulls pin 4 to 0v, turning j ON)
+                                                         Send charging-enable signal to EVSE
+Recognize charging-enable signal (j ON)        <=        (k pulls pin 4 to 0v, turning j ON)
 Lock connector and perform insulation test
 Charging-ready signal (d2 ON, 0v to pin 10)    =>        Recognize Charging-ready signal (g ON)
                                                          Close EV contactor relay, then...
