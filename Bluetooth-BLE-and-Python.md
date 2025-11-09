@@ -21,7 +21,12 @@ When the module wants to send data, it sends a notification to the 'central devi
   
 ### Sending arbitrary CAN messages using the ELM327  
 
-Although [ELM Electronics](https://www.elmelectronics.com) is no longer in business, OBD-II chips to their open-sourced specification are still being produced, and information and applications notes are still available on the web as [ELM Application Notes](https://www.elmelectronics.com/appnotes.html).  In order to obtain information from the Nissan Leaf Li-Ion Battery Controller (LBC) with active multi-message queries as described in [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view), the most important details can be found in [Application Note AN07](https://www.elmelectronics.com/AppNotes/AppNote07.pdf) and the [ELM327 Data Sheet](https://www.elmelectronics.com/DSheets/ELM327DSH.pdf)
+Although [ELM Electronics](https://www.elmelectronics.com) is no longer in business, OBD-II chips to their open-sourced specification are still being produced, and information and applications notes are still available on the web as [ELM Application Notes](https://www.elmelectronics.com/appnotes.html).  In order to obtain information from the Nissan Leaf Li-Ion Battery Controller (LBC) with active multi-message queries as described in [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view), the most important details can be found in [Application Note AN07](https://www.elmelectronics.com/AppNotes/AppNote07.pdf) and the [ELM327 Data Sheet](https://www.elmelectronics.com/DSheets/ELM327DSH.pdf)  
+  
+Note: The ELM Electronics pages are now (Nov 2025) unavailable online.  Some archived application notes can still be accessed at 
+  
+https://web.archive.org/web/20210308171217/https://www.elmelectronics.com/wp-content/uploads/2020/05/ELM327DSL.pdf  
+
 
 ### Install ***ble-serial*** package   
 
