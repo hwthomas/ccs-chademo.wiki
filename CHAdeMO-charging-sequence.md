@@ -14,7 +14,7 @@ Signal names in the CHAdeMO sequence refer to this drawing in the images folder
 
 ![ FB_CHAdeMO_schematic ](images/FB_CHAdeMO_schematic.png)  
    
-__CHAdeMO sequence__  (see Ref 1)
+__CHAdeMO sequence__  (see Ref 1 and Ref 2)
    
 ``` 
 CHARGER	(EVSE)                                           VEHICLE (EV)
