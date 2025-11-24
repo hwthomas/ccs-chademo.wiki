@@ -12,7 +12,7 @@ In a __CCS2 to CHAdeMO adapter__, pulling CP to <9v must be done with  a diode a
   
 Signal names in the CHAdeMO sequence refer to this drawing in the images folder  
 
-![ CHAdeMO_Fig5.png ](images/CHAdeMO_Fig5.png)  
+![ FB_CHAdeMO_schematic ](images/Siemens_FB_CHAdeMO_en-schematic.pdf)  
    
 __CHAdeMO sequence__  (see Ref 1)
    
