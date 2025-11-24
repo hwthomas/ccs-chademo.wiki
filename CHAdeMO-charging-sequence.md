@@ -58,9 +58,9 @@ Set requested charge current                      =>       Check input current a
 
                                                   <=       Send zero current request signal
 Read zero current request from CAN bus                     and stop charging signal via CAN bus
-Set zero output current                           =>       Confirm zero input current
+Set zero output current                           =>       Confirm input current <5A
+                                                           EV contactor welding detection
                                                            Open EV contactors
-
 Recognize charging stop (j OFF)                   <=       Send charging-stop signal (k OFF)
 Terminate charging process (d1, d2 OFF)           =>       Recognise end of charging (f & g off)
 
