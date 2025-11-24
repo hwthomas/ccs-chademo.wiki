@@ -43,22 +43,22 @@ Charge-sequence-signal-2 (d2 ON, 0v to pin 10)    =>       Recognize Charge-sequ
 
 ------------------------------------ Charging Current Control Loop     ----------------------------
 
-                                                         Check battery (temperature, etc)
-Set requested Output current                   <=        Request charge current value every
-                                                         100mS via CAN bus
-                                               =>        Check input current and error signal 
+                                                           Check battery (temperature, etc)
+Set requested Output current                      <=       Request charge current value every
+                                                           100mS via CAN bus
+                                                  =>       Check input current and error signal 
 ---------------------------------------------------------------------------------------------------
-                                                                  Until...
-                                                         Battery voltage reaches EV max value,
-                                                         which will terminate charging by...
+                                                                      Until...
+                                                           Battery voltage reaches EV max value,
+                                                           which will terminate charging by...
 
-                                               <=        Send zero current request signal
-Read zero current request from CAN bus                   via CAN bus
-Set zero output current                        =>        Confirm zero input current
-                                                         Open EV contactors
+                                                  <=       Send zero current request signal
+Read zero current request from CAN bus                     via CAN bus
+Set zero output current                           =>       Confirm zero input current
+                                                           Open EV contactors
 
-Recognize charging stop (j OFF)                <=        Send charging-stop signal (k OFF)
-Terminate charging process (d1, d2 OFF)        =>        Recognise end (f & g off)
+Recognize charging stop (j OFF)                   <=       Send charging-stop signal (k OFF)
+Terminate charging process (d1, d2 OFF)           =>       Recognise end (f & g off)
 
 Charging sequence complete.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
