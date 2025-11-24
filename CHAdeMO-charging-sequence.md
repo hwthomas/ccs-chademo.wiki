@@ -11,9 +11,21 @@ In a __CCS2 to CHAdeMO adapter__, pulling CP to <9v must be done with  a diode a
 ## CHAdeMO charging sequence ##   
   
 Signal names in the CHAdeMO sequence refer to this drawing from the Siemens FB_CHAdeMO function block (Ref 2)  
-
+  
 ![ FB_CHAdeMO_schematic ](images/FB_CHAdeMO_schematic.png)  
-   
+
+__CHAdeMO pin connections__  
+  
+Pin 1 - GND / 0v   
+Pin 2 -   
+Pin 3 -   
+Pin 4 -   
+Pin 5 -   
+Pin 7 -   
+Pin 8 -    
+Pin 9 -   
+Pin 10 -   
+  
 __CHAdeMO sequence__  (see Ref 1 / Ref 2)
    
 ``` 
