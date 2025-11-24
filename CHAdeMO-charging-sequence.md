@@ -10,11 +10,11 @@ In a __CCS2 to CHAdeMO adapter__, pulling CP to <9v must be done with  a diode a
   
 ## CHAdeMO charging sequence ##   
   
-Signal names in the CHAdeMO sequence refer to this drawing in the images folder  
+Signal names in the CHAdeMO sequence refer to this drawing from the Siemens FB_CHAdeMO function block (Ref 2)  
 
 ![ FB_CHAdeMO_schematic ](images/FB_CHAdeMO_schematic.png)  
    
-__CHAdeMO sequence__  (see Ref 1 and Ref 2)
+__CHAdeMO sequence__  (see Ref 1 / Ref 2)
    
 ``` 
 CHARGER	(EVSE)                                           VEHICLE (EV)
@@ -31,13 +31,15 @@ Compatibility check                               <=       EV transmits battery 
                                                            LBC voltage (now), total battery
                                                            capacity, etc via QC-CAN bus
 
-Transmit charger parameters. Maximum              =>       Compatibility check: Calculate
-output voltage, max current, etc.                          max charging time (for info) ...
-                                                                 ... then...
+Transmit charger parameters. Maximum              =>       Compatibility check: Check battery state,
+output voltage, max current, etc.                          max charging time, etc. 
+                                                           If charger compatible ...
                                                            Send Vehicle-charge-permission to EVSE
 Recognize Vehicle charge-permission (j ON)        <=       (k pulls pin 4 to 0v, turning j ON)
-
+Confirm EV contactors open (Voltage < 5v)
 Lock connector and perform insulation test
+Confirm insulation test complete (Volts <20v)
+
 Charge-sequence-signal-2 (d2 ON, 0v to pin 10)    =>       Recognize Charge-sequence-signal-2 (g ON)
                                                            Close EV contactors, then enter...
 
