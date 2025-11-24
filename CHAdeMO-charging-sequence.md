@@ -32,35 +32,37 @@ Compatibility check                               <=       EV transmits battery 
                                                            capacity, etc via QC-CAN bus
 
 Transmit charger parameters. Maximum              =>       Compatibility check: Check battery state,
-output voltage, max current, etc.                          max charging time, etc. 
+output voltage, max current, etc.                          calculate max charging time, etc. 
                                                            If charger compatible ...
                                                            Send Vehicle-charge-permission to EVSE
 Recognize Vehicle charge-permission (j ON)        <=       (k pulls pin 4 to 0v, turning j ON)
 Confirm EV contactors open (Voltage < 5v)
-Lock connector and perform insulation test
-Confirm insulation test complete (Volts <20v)
+Lock connector and perform insulation test.
+Confirm insulation test complete (Voltage <20v)
 
 Charge-sequence-signal-2 (d2 ON, 0v to pin 10)    =>       Recognize Charge-sequence-signal-2 (g ON)
-                                                           Close EV contactors, then enter...
+                                                           Close EV contactors ...
+Confirm EV contactors closed (Voltage > 50v)
+Balance EV voltage and close charger contactor ...
 
------------------------------------- Charging Current Control Loop     ----------------------------
+-------------------------------- Enter Charging Current Control Loop     ----------------------------
 
-                                                           Check battery (temperature, etc)
-Set requested Output current                      <=       Request charge current value every
+                                                           Check battery and error signals
+Read requested charge current                     <=       Request charge current value every
                                                            100mS via CAN bus
-                                                  =>       Check input current and error signal 
+Set requested charge current                      =>       Check input current and error signals 
 ---------------------------------------------------------------------------------------------------
                                                                       Until...
                                                            Battery voltage reaches EV max value,
                                                            which will terminate charging by...
 
                                                   <=       Send zero current request signal
-Read zero current request from CAN bus                     via CAN bus
+Read zero current request from CAN bus                     and stop charging signal via CAN bus
 Set zero output current                           =>       Confirm zero input current
                                                            Open EV contactors
 
 Recognize charging stop (j OFF)                   <=       Send charging-stop signal (k OFF)
-Terminate charging process (d1, d2 OFF)           =>       Recognise end (f & g off)
+Terminate charging process (d1, d2 OFF)           =>       Recognise end of charging (f & g off)
 
 Charging sequence complete.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
