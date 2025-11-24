@@ -24,21 +24,22 @@ connecting EVSE& EV Gnds (0v) via pin 1
  
 Charger pulls pin 7 to 0v                       =>       EV recognises connection (h ON) and
                                                          disables power train while connected
-Start-of charge signal (d1 ON, +12v to pin 2)   =>       Recognize start-of-charging (f ON)
+Start-of charge signal (d1 ON, +12v to pin 2)   =>       Recognize Charge sequence-signal-1 (f ON)
 
 Compatibility check                             <=       EV transmits battery parameters: 
                                                          eg Max voltage to stop charging,
                                                          LBC voltage (now), total battery
                                                          capacity, etc via QC-CAN bus
 
-Transmit charger parameters. Maximum           =>        Compatibility check: Calculate
+Transmit charger parameters. Maximum            =>       Compatibility check: Calculate
 output voltage, max current, etc.                        max charging time (for info) ...
                                                              ... then...
-                                                         Send charging-enable signal to EVSE
-Recognize charging-enable signal (j ON)        <=        (k pulls pin 4 to 0v, turning j ON)
+                                                         Send Vehicle-charge-permission to EVSE
+Recognize Vehicle charge-permission (j ON)      <=       (k pulls pin 4 to 0v, turning j ON)
+
 Lock connector and perform insulation test
-Charging-ready signal (d2 ON, 0v to pin 10)    =>        Recognize Charging-ready signal (g ON)
-                                                         Close EV contactor relay, then...
+Charge-sequence-signal-2 (d2 ON, 0v to pin 10)  =>       Recognize Charge-sequence-signal-2 (g ON)
+                                                         Close EV contactors, then enter...
 
 ------------------------------------ Charging Current Control Loop ----------------------------
 
@@ -54,7 +55,7 @@ Set requested Output current                   <=        Request charge current 
                                                <=        Send zero current request signal
 Read zero current request from CAN bus                   via CAN bus
 Set zero output current                        =>        Confirm zero input current
-                                                         Open EV contactor relay
+                                                         Open EV contactors
 
 Recognize charging stop (j OFF)                <=        Send charging-stop signal (k OFF)
 Terminate charging process (d1, d2 OFF)        =>        Recognise end (f & g off)
