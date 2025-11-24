@@ -22,32 +22,32 @@ CHARGER	(EVSE)                                           VEHICLE (EV)
 Insert charger plug into EV socket
 connecting EVSE& EV Gnds (0v) via pin 1
  
-Charger pulls pin 7 to 0v                       =>       EV recognises connection (h ON) and
-                                                         disables power train while connected
-Start-of charge signal (d1 ON, +12v to pin 2)   =>       Recognize Charge sequence-signal-1 (f ON)
+Charger pulls pin 7 to 0v                         =>       EV recognises connection (h ON) and
+                                                           disables power train while connected
+Charge sequence-signal-1 (d1 ON, +12v to pin 2)   =>       Recognize Charge sequence-signal-1 (f ON)
 
-Compatibility check                             <=       EV transmits battery parameters: 
-                                                         eg Max voltage to stop charging,
-                                                         LBC voltage (now), total battery
-                                                         capacity, etc via QC-CAN bus
+Compatibility check                               <=       EV transmits battery parameters: 
+                                                           eg Max voltage to stop charging,
+                                                           LBC voltage (now), total battery
+                                                           capacity, etc via QC-CAN bus
 
-Transmit charger parameters. Maximum            =>       Compatibility check: Calculate
-output voltage, max current, etc.                        max charging time (for info) ...
-                                                             ... then...
-                                                         Send Vehicle-charge-permission to EVSE
-Recognize Vehicle charge-permission (j ON)      <=       (k pulls pin 4 to 0v, turning j ON)
+Transmit charger parameters. Maximum              =>       Compatibility check: Calculate
+output voltage, max current, etc.                          max charging time (for info) ...
+                                                                 ... then...
+                                                           Send Vehicle-charge-permission to EVSE
+Recognize Vehicle charge-permission (j ON)        <=       (k pulls pin 4 to 0v, turning j ON)
 
 Lock connector and perform insulation test
-Charge-sequence-signal-2 (d2 ON, 0v to pin 10)  =>       Recognize Charge-sequence-signal-2 (g ON)
-                                                         Close EV contactors, then enter...
+Charge-sequence-signal-2 (d2 ON, 0v to pin 10)    =>       Recognize Charge-sequence-signal-2 (g ON)
+                                                           Close EV contactors, then enter...
 
------------------------------------- Charging Current Control Loop ----------------------------
+------------------------------------ Charging Current Control Loop     ----------------------------
 
                                                          Check battery (temperature, etc)
 Set requested Output current                   <=        Request charge current value every
                                                          100mS via CAN bus
                                                =>        Check input current and error signal 
----------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
                                                                   Until...
                                                          Battery voltage reaches EV max value,
                                                          which will terminate charging by...
