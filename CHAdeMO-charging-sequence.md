@@ -78,7 +78,10 @@ Terminate charging process (d1, d2 OFF)           =>       Recognise end of char
 Charging sequence complete.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-```
+```  
+![ FB_CHAdeMO_sequence ](images/Siemens_FB_CHAdeMO_sequence.png)  
+  
+
 __Notes__  
   
 The 12v power to operate the car's 400v contactors is normally supplied by the CHAdeMO charger via the +12v 'Start-of-charge' signal through pin 2.  Typically this is of the order of 1-2 amps, and is not available from a CCS2 charger, which can only supply a low power +/- 12v PWM signal to the car to indicate the start of HomePlug protocol communications.  Consequently, a suitable 12v power supply is required for a CCS2-CHAdeMO adapter to operate the car's contactors.  The 0v return current flows via the 'Charging-ready' signal through pin 10 when the charger has completed its ground and insulation tests.  
