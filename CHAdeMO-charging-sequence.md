@@ -96,6 +96,9 @@ The CHAdeMO interface has 2 interlock signals, Charge-enable (pin 4) and Connect
   
 4.  (https://openinverter.org/forum/download/file.php?id=1712&sid=59cf27578e4021c1e6dc01c73f46d8ee)  
     Describes the details of CCS charge sequence in a very comprehensive presentation 
+  
+5.  (https://www.smec.ac.in/assets/images/committee/research/20-21/Design%20and%20implementation%20of%20a%20CHAdeMO%20Interface%20on-board%20vehicle%20for%20vehicle-to-grid.pdf)  
+    Another source forRef 1
    
 
   
