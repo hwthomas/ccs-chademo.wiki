@@ -25,63 +25,9 @@ Pin 8 -
 Pin 9 -   
 Pin 10 -   
   
-__CHAdeMO sequence__  (see Ref 1 / Ref 2)
-   
-``` 
-CHARGER	(EVSE)                                           VEHICLE (EV)
-~~~~~~~~~~~~~~                                           ~~~~~~~~~~~~
-Insert charger plug into EV socket
-connecting EVSE& EV Gnds (0v) via pin 1
- 
-Charger pulls pin 7 to 0v                         =>       EV recognises connection (h ON) and
-                                                           disables power train while connected
-Charge sequence-signal-1 (d1 ON, +12v to pin 2)   =>       Recognize Charge sequence-signal-1 (f ON)
-
-Compatibility check                               <=       EV transmits battery parameters: 
-                                                           eg Max voltage to stop charging,
-                                                           LBC voltage (now), total battery
-                                                           capacity, etc via QC-CAN bus
-
-Transmit charger parameters. Maximum              =>       Compatibility check: Check battery state,
-output voltage, max current, etc.                          calculate max charging time, etc. 
-                                                           If charger compatible ...
-                                                           Send Vehicle-charge-permission to EVSE
-Recognize Vehicle charge-permission (j ON)        <=       (k pulls pin 4 to 0v, turning j ON)
-Confirm EV contactors open (Voltage < 5v)
-Lock connector and perform insulation test.
-Confirm insulation test complete (Voltage <20v)
-
-Charge-sequence-signal-2 (d2 ON, 0v to pin 10)    =>       Recognize Charge-sequence-signal-2 (g ON)
-                                                           Close EV contactors ...
-Confirm EV contactors closed (Voltage > 50v)
-Balance EV voltage and close charger contactor ...
-
--------------------------------- Enter Charging Current Control Loop     ----------------------------
-
-                                                           Check battery and error signals
-Read requested charge current                     <=       Request charge current value every
-                                                           100mS via CAN bus
-Set requested charge current                      =>       Check input current and error signals 
----------------------------------------------------------------------------------------------------
-                                                                      Until...
-                                                           Battery voltage reaches EV max value,
-                                                           which will terminate charging by...
-
-                                                  <=       Send zero current request signal
-Read zero current request from CAN bus                     and stop charging signal via CAN bus
-Set zero output current                           =>       Confirm input current <5A
-                                                           EV contactor welding detection
-                                                           Open EV contactors
-Recognize charging stop (j OFF)                   <=       Send charging-stop signal (k OFF)
-Terminate charging process (d1, d2 OFF)           =>       Recognise end of charging (f & g off)
-
-Charging sequence complete.
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-```  
+__CHAdeMO sequence__  (see Ref 2)  
 ![ FB_CHAdeMO_sequence ](images/Siemens_FB_CHAdeMO_sequence.png)  
   
-
 __Notes__  
   
 The 12v power to operate the car's 400v contactors is normally supplied by the CHAdeMO charger via the +12v 'Start-of-charge' signal through pin 2.  Typically this is of the order of 1-2 amps, and is not available from a CCS2 charger, which can only supply a low power +/- 12v PWM signal to the car to indicate the start of HomePlug protocol communications.  Consequently, a suitable 12v power supply is required for a CCS2-CHAdeMO adapter to operate the car's contactors.  The 0v return current flows via the 'Charging-ready' signal through pin 10 when the charger has completed its ground and insulation tests.  
