@@ -53,7 +53,7 @@ There is also the possibility of CCS2 shutdown (as a hardwired interlock) by cha
 6.  (https://www.youtube.com/watch?v=ejFpBFrVcK8)  
     New IEC 61851-23 Edition 2 discussion of Emergency shutdown mechanisms in CCS2   
   
-7   (https://tesla.o.auroraobjects.eu/Design_Guide_Combined_Charging_System_V3_1_1.pdf)  
+7.  (https://tesla.o.auroraobjects.eu/Design_Guide_Combined_Charging_System_V3_1_1.pdf)  
     Is this the same as Ref 4?  
  
 
