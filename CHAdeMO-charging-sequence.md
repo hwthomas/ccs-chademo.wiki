@@ -6,7 +6,7 @@ __CP signalling:__ within the __CCS2 charger__, the ControlPilot (CP) is pulled 
 
 A __CCS2 car__ has a diode in series with 2.74k between CP and Gnd, so a 1k resistor to +12v from CP gives +8.98v  at CP (ie +9v, State B), which signals to the charger that communication should start with the car using the HomePlug protocol.  The charger then provides a PWM with 1kHz 5% width, +/- 12V amplitude via a 1k ohm series resistor, and this 5% PWM signals to a __CCS2 car__ that it should start responding to the charger on HomePlug.
 
-In a __CCS2 to CHAdeMO adapter__, pulling CP to <9v must be done with  a diode and 2.74k resistor to 0v, then a HomePlug modem in conjunction with the pyPLC CCS2 sequence must respond to the HomePlug comms from the charger.  At a suitable point in this sequence the __CHAdeMO car__ must query the charging parameters via CAN-bus in order to start the charging loop correctly.
+In a __CCS2 to CHAdeMO adapter__, pulling CP to < +9v must be done with  a diode and 2.74k resistor to 0v, then a HomePlug modem in conjunction with the pyPLC CCS2 sequence must respond to the HomePlug comms from the charger.  At a suitable point in this sequence the __CHAdeMO car__ must query the charging parameters via CAN-bus in order to start the charging loop correctly.  The __CCS2__ charger will start the Homeplug comms when State B is seen, and converse with a __CCS2__ car up to the exchange of car and charger parameters - see Checkpoint 545 in 'Example Flow' - https://github/uhi22/pyPlc/README.md,  but the actual charge sequence will not continue until the car pulls the CP line to < +6v (State C).
   
 ## CHAdeMO charging sequence ##   
   
@@ -15,15 +15,16 @@ Signal names in the CHAdeMO sequence refer to this drawing from the Siemens FB_C
 
 __CHAdeMO pin connections__  
   
-Pin 1 - GND / 0v   
-Pin 2 -   
-Pin 3 -   
-Pin 4 -   
-Pin 5 -   
-Pin 7 -   
-Pin 8 -    
-Pin 9 -   
-Pin 10 -   
+Pin 1 - FG GND / 0v   
+Pin 2 - SS1 Charge sequence signal 1  
+Pin 3 - No connection   
+Pin 4 - DCP Vehicle charge permission  
+Pin 5 - DC 400v -ve  
+Pin 6 - DC 400v +ve     
+Pin 7 - PP Connector proximity detection    
+Pin 8 - CAN_Hi   
+Pin 9 - CAN_Lo  
+Pin 10 -SS2 Charge sequence signal 2   
   
 __CHAdeMO sequence__  (see Ref 2)  
 ![ FB_CHAdeMO_sequence ](images/Siemens_FB_CHAdeMO_sequence.png)  
@@ -32,8 +33,8 @@ __Notes__
   
 The 12v power to operate the car's 400v contactors is normally supplied by the CHAdeMO charger via the +12v 'Start-of-charge' signal through pin 2.  Typically this is of the order of 1-2 amps, and is not available from a CCS2 charger, which can only supply a low power +/- 12v PWM signal to the car to indicate the start of HomePlug protocol communications.  Consequently, a suitable 12v power supply is required for a CCS2-CHAdeMO adapter to operate the car's contactors.  The 0v return current flows via the 'Charging-ready' signal through pin 10 when the charger has completed its ground and insulation tests.  
   
-The CHAdeMO interface has 2 interlock signals, Charge-enable (pin 4) and Connection-check (pin 7). Connection-check is pulled down to 0v by the __CHAdeMO Charger__ and detected by the __CHAdeMO car__, and disables the car power-train while the circuit is made.  Charge-enable is controlled by the car, and can indicate to the charger that there is a problem with the charging, which should be stopped.  For a __CCS2 Charger__, stopping the charging can only be done safely by sending a zero current request to the charger, which must respond before the car can safely open its contactors.  The car status and any faults can be monitored by the car CAN-BUS signals, which must immediately send the charger a zero current request via HomePlug.
-
+The CHAdeMO interface has 2 interlock signals, Vehicle-charge-permission (pin 4) and Connector-proximity-detection (pin 7). Proximity-detection (7) would be pulled down to 0v via 200ohms by the __CHAdeMO Charger__ and detected by the __CHAdeMO car__, which disables the car power-train while the circuit is made.  Charge-permission (4) is controlled by the __CHAdeMO__ car, once all compatibility checks withe charger have been completed successfully.   It can subsequently indicate to the charger that there is a problem with the charging, which should be stopped.  For a __CCS2 Charger__, stopping the charging can only be done safely by sending a zero current request to the charger, which must respond before the car can safely open its contactors.  The car status and any faults can be monitored by the car CAN-BUS signals, which must immediately send the charger a zero current request via HomePlug.  
+There is also the possibility of CCS2 shutdown (as a hardwired interlock) by changing the CP line from State C/D to State B, and the presentation in Ref 6 states that this should react within 10mS when initiated by the EV.
   
 **References**    
   
@@ -47,7 +48,11 @@ The CHAdeMO interface has 2 interlock signals, Charge-enable (pin 4) and Connect
     Describes the details of CCS charge sequence in a very comprehensive presentation 
   
 5.  (https://www.smec.ac.in/assets/images/committee/research/20-21/Design%20and%20implementation%20of%20a%20CHAdeMO%20Interface%20on-board%20vehicle%20for%20vehicle-to-grid.pdf)  
-    Another source forRef 1
+    Another source forRef 1   
+  
+6.  (https://www.youtube.com/watch?v=ejFpBFrVcK8)  
+    New IEC 61851-23 Edition 2 discussion of Emergency shutdown mechanisms in CCS2    
+
    
 
   
