@@ -25,6 +25,9 @@ This Wiki is at (https://github.com/hwthomas/ccs-chademo.wiki)
   
 ### CHAdeMO charging sequence 
  - [[CHAdeMO charging sequence]]  
+  
+### In Progress  
+ - [[cdmSequence]]
 
   
 
