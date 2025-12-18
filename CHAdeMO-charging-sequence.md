@@ -35,7 +35,7 @@ __CHAdeMO sequence__  (see Ref 2)
   
 __Notes__  
   
-The 12v power to operate the car's 400v contactors is normally supplied by the CHAdeMO charger via the +12v 'Start-of-charge' signal through pin 2.  Typically this is of the order of 1-2 amps, and is not available from a CCS2 charger, which can only supply a low power +/- 12v PWM signal to the car to indicate the start of HomePlug protocol communications.  Consequently, a suitable 12v power supply is required for a CCS2-CHAdeMO adapter to operate the car's contactors.  The 0v return current flows via the 'Charging-ready' signal through pin 10 when the charger has completed its ground and insulation tests.  
+The 12v power to operate the car's 400v contactors is supplied (in the case of a CHAdeMO charger) via the +12v 'Start-of-charge' signal through pin 2.  Typically this is of the order of 1-2 amps, and is not available from a CCS2 charger, which can only supply a low power +/- 12v PWM signal to the car to indicate the start of HomePlug protocol communications.  Consequently, a suitable 12v power supply is required for a CCS2-CHAdeMO adapter to operate the car's contactors.  The 0v return current flows via the 'Charging-ready' signal through pin 10 when the charger has completed its ground and insulation tests.  
   
 The CHAdeMO interface has 2 interlock signals, Vehicle-charge-permission (pin 4) and Connector-proximity-detection (pin 7). Proximity-detection (7) would be pulled down to 0v via 200ohms by the __CHAdeMO Charger__ and detected by the __CHAdeMO car__, which disables the car power-train while the circuit is made.  
   
