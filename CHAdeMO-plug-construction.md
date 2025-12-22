@@ -40,12 +40,12 @@ Note that this view is of the CHAdeMO charger **Plug** as seen from the car (soc
 Pin 1  FG   Ground (0v)   
 Pin 2  SS1  Charge sequence start (+12v) from charger to vehicle   
 Pin 3  N/C  No connection   
-Pin 4  DCP  vehicle permits charge by grounding pin 4 from charger 
+Pin 4  VCP  Vehicle permits charging by grounding pin 4 from charger 
   
 Pin 5  DC-  400v charge -ve   
 Pin 6  DC+  400v charge +ve    
 
-Pin 7  Proximity detection (plug/charger grounds pin 7 from vehicle)   
+Pin 7  PP   Proximity Pilot - plug/charger grounds pin 7 from vehicle   
 Pin 8  C-H  CAN bus High     
 Pin 9  C-L  CAN bus Low      
 Pin 10 SS2  Charge sequence: checks complete; pin 10 grounded to complete SS1/SS2 contactor circuit    
