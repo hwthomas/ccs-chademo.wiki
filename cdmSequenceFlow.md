@@ -1,4 +1,4 @@
-### Amended CCS sequence flow, into the CHAdeMO sequence as required  
+### Amended CCS sequence flow, incorporating the CHAdeMO sequence as required  
   
 The flow below follows that of https://uhi22/pyPlc.readme.md "Example Flow" from Checkpoint 1 to Checkpoint538.  References to the charger are to a CCS charger, and those to the car are to a CCS car.  In the amended flow from Checkpoint538 onwards, the adapter communicates both to the CCS charger, using HomePlug protocol, and to the CHAdeMO car using analogue signals and CAN-bus messages.
 
