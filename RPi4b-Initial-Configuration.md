@@ -7,9 +7,9 @@ https://www.raspberrypi.com/software/operating-systems/
   
 Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is perhaps easiest to start with, as it comes with python3, Samba, etc already installed.
 
-In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi.
+In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi, and, for the CAN interface, enable SPI.
 
-If CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
+As CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
 
 Install wireshark
 ```
