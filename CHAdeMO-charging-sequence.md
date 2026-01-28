@@ -22,7 +22,7 @@ Pin 3 - N/C (-): No connection
 Pin 4 - DCP (Bn): Vehicle charge permission  
 Pin 5 - DC 400v -ve  
 Pin 6 - DC 400v +ve     
-Pin 7 - PP(Gn): Connector proximity detection    
+Pin 7 - PP (Gn): Connector proximity detection    
 Pin 8 - (Or): CAN_HI    
 Pin 9 - (Bl): CAN_LO  
 Pin 10 -SS2 (Wh): Charge sequence signal 2   
