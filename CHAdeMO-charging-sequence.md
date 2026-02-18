@@ -52,8 +52,8 @@ There is also the possibility of CCS2 shutdown (as a low-level, hardwired interl
 3.  (https://openinverter.org/wiki/BMW_I3_Fast_Charging_LIM_Module#Signaling_circuit)  
   
 4.  (https://openinverter.org/forum/download/file.php?id=1712&sid=59cf27578e4021c1e6dc01c73f46d8ee)  
-    Describes the details of CCS charge sequence in a very comprehensive presentation 
-  
+    Describes the details of CCS charge sequence in a very comprehensive presentation   
+    
 5.  (https://www.smec.ac.in/assets/images/committee/research/20-21/Design%20and%20implementation%20of%20a%20CHAdeMO%20Interface%20on-board%20vehicle%20for%20vehicle-to-grid.pdf)  
     Another source forRef 1   
   
@@ -61,7 +61,9 @@ There is also the possibility of CCS2 shutdown (as a low-level, hardwired interl
     New IEC 61851-23 Edition 2 discussion of Emergency shutdown mechanisms in CCS2   
   
 7.  (https://tesla.o.auroraobjects.eu/Design_Guide_Combined_Charging_System_V3_1_1.pdf)  
-    Is this the same as Ref 4?  
+    An on-line document alternative for the pdf download of Ref 4   
+
+  
  
 
    
