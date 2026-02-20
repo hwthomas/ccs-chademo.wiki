@@ -29,6 +29,10 @@ This is a page collecting useful references.  It may be updated frequently
   
 7a. (https://openinverter.org/forum/viewtopic.php?t=2262&start=275)  Johu Lab update #77: CCS-CHAdeMO adapter working!  
   
+8.  (https://openinverter.org/forum/viewtopic.php?t=3551)  Topic 'Drawing power out of CCS port(V2X...)  
+  
+ 
+  
   
   
   
