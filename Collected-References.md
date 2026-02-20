@@ -31,7 +31,9 @@ This is a page collecting useful references.  It may be updated frequently
   
 8.  (https://openinverter.org/forum/viewtopic.php?t=3551)  Topic 'Drawing power out of CCS port(V2X...)  
   
- 
+9.  (https://openinverter.org/forum/viewtopic.php?p=55416#p55416)  BMW i3 Charging video for interest  
+  
+
   
   
   
