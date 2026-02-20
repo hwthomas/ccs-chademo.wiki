@@ -25,9 +25,9 @@ This is a page collecting useful references.  It may be updated frequently
 6.  (https://www.scribd.com/document/730164010/CCS-Type-2-User-Guide-Zero-EV)  
      Manual for a CCS2 charger 'kit' with useful pre-charge contactor and resistor detail  
   
-7.  (https://openinverter.org/forum/viewtopic.php?t=2262&start=200)  Johu CCS tests up to PreCharge  
+7.  (https://openinverter.org/forum/viewtopic.php?t=2262&start=200)  Johu Lab update #73: CCS tests up to PreCharge  
   
-7a. (https://openinverter.org/forum/viewtopic.php?t=2262&start=275)  Johu CCS-CHAdeMO adapter working!  
+7a. (https://openinverter.org/forum/viewtopic.php?t=2262&start=275)  Johu Lab update #77: CCS-CHAdeMO adapter working!  
   
   
   
