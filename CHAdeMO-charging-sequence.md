@@ -65,10 +65,7 @@ There is also the possibility of CCS2 shutdown (as a low-level, hardwired interl
   
 8.  (https://www.scribd.com/document/730164010/CCS-Type-2-User-Guide-Zero-EV)  
      Manual for a CCS2 charger 'kit' with useful pre-charge detail  
-  
-9.  (https://openinverter.org/forum/viewtopic.php?t=2262&start=200)  Johu CCS tests up to PreCharge  
-  
-  
+ 
   
 
   
