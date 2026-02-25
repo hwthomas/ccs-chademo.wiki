@@ -30,7 +30,7 @@ https://web.archive.org/web/20210308171217/https://www.elmelectronics.com/wp-con
 
 ### Install ***ble-serial*** package   
 
-The current version of RPiOS (Debian 12 'bookworm') requires virtual environments to be set up for external Python packages.  
+The current version of RPiOS (Debian 12 'bookworm'+) requires virtual environments to be set up for external Python packages.  
 See notes under ***Python Installation checks*** in the [RPi4b Initial Configuration](https://github.com/hwthomas/ccs-chademo/wiki/RPi4b-Initial-Configuration) page for details of how to do this.  
       
 An easy way to use Bluetooth Low Energy (BLE) in Python is to import the [ble-serial](https://github.com/Jakeler/ble-serial) package.  
