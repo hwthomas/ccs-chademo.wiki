@@ -8,13 +8,13 @@ The information about BLE (Bluetooth Version 4.0+), which is somewhat different 
 
 ### BLE Services and Characteristics in OBD-II BLE dongle (specifically the LELink2)  
   
-The LELink2 uses a Texas CC2541 chip (which implements the standard HM-10 BLE module) to expose a serial peripheral with a proprietary connectivity service:-  
+The LELink2 uses a **Texas CC2541** chip (which implements the standard **HM-10** BLE module) to expose a serial peripheral with a proprietary connectivity service:-  
   
-UUID: 0000ffe0-0000-1000-8000-00805f9b34fb  
+**UUID: 0000ffe0-0000-1000-8000-00805f9b34fb**  
 This enables bidirectional comms between the module and any 'central device' (eg RPi4b) connected to it.
 
 The service defines a single characteristic:-  
-UUID: 0000ffe1-0000-1000-8000-00805f9b34fb that stores 20 bytes of unformatted data.  
+**UUID: 0000ffe1-0000-1000-8000-00805f9b34fb** that stores 20 bytes of unformatted data.  
 
 When the 'central device' wants to send data to the module, it writes to the characteristic with the desired content.  
 When the module wants to send data, it sends a notification to the 'central device', which needs to be set up (in software) to respond to this notification and read the data.
