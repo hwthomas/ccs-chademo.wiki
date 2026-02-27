@@ -50,13 +50,13 @@ The example below is for the Leaf Tekna+ (2020) for the odometer reading in mile
   
 Another multi-message query which can be readily checked is the car's VIN# from the VCM controller :-
 
-    0x797 8 02 21 81 00 00 00 00 00 request (with flow control set accordingly)  
-    with reply on 79A:- 
-    10 15 61 81 53 4A 4E 46
-    21 41 41 5A 45 31 55 30
-    22 31 31 -- -- -- -- --
+    0x797 02 21 81 00 00 00 00 00 request (with flow control set accordingly)  
+    with 3 8-byte replies on 79A:- 
+    0x79A 10 15 61 81 53 4A 4E 46
+    0x79A 21 41 41 5A 45 31 55 30
+    0x79A 22 31 31 FF FF FF FF FF
 
-    stripping off the sequence bytes (10, 21, 22, etc) the VIN# in hex is  
+    stripping off the sequence bytes (10, 21, 22, etc) the 13-byte VIN# in hex is  
     53 4A 4E 46 41 41 5A 45 31 55 30 31 31 -- -- etc, which is 'SJNFAAZE1U011 ...' in UTF-8
 
 **Error replies**  
@@ -64,8 +64,8 @@ Another multi-message query which can be readily checked is the car's VIN# from 
 If the query is not recognised by the particular controller, an error rely will be sent back  
 For example, sending the following request to the instrument controller:-
 
-    Query: 743# 02 21 19 FF FF FF FF FF (incorrectly thought to be the odometer query) gave :-
-    Reply: 763# 03 7F 21 11 FF FF FF FF  
+    Query: 0x743 02 21 19 FF FF FF FF FF (incorrectly thought to be the odometer query) gave :-
+    Reply: 0x763 03 7F 21 11 FF FF FF FF  
 
     The first byte 03 is the ISO-TP header:
     - 0 in the upper 4 bits means that this is a single ISO-TP packet
@@ -76,56 +76,8 @@ For example, sending the following request to the instrument controller:-
 
 ### Leaf CAN-buses  
 
-
-This extract is from Mini-QC Rapid Charger forum page 20 - 
-
-My Names for the Jolomo pins (not official):
-(looking at the open end of the plug)
+(insert CANbus details here)  
   
-             GP
-          x     QR   
-       x     EC    x   
-     PP    x     x   PM
-       x     GD    x
-          CL    CH
-             BR  
-
-(my guesses/interpretations...
-
-    GP = Ground, Protective
-    QR = QC Ready, QC applies 12v
-    EC = Enable Charger (permission to charge), car pulls to ground.
-    PP = Power, DC Plus, isolated
-    PM = Power, DC Minus, isolated
-    GD = Ground, Disable car motion, Plug Proximity
-    CH = CAN-High
-    CL = CAN-Low
-    BR = Enable Battery Relay closure, to begin charging, Ground from QC
-
-This is patterned after the info in these documents:
-The interface: http://chademo.com/05_interface.html
-The protocol: http://chademo.com/05_protocol.html
-
-Apparently this is the sequence of operation (guesses) :
-
-    GP and GD are grounded when the plug is inserted.
-    CH and CL are biased but not yet being used.
-    PP and PM are unpowered, but will carry the charging voltage & current.
-    
-    That leaves just 3 control lines (again my assumptions):
-
-    QR: the QC applies 12v if/when it is ready/available to do charging.
-    ... (The car responds by starting CAN communication, sending car requirements.)
-    ... (QC responds with charger capabilities.)
-
-    EC: the car pulls this line to ground to enable charging prestart testing.
-    ... After successful pre-charging tests...
-
-    BR, the QC connects this line to ground to participate in closing the Battery Relay.
-    ... The car closes the Battery Relay to "expose" the car's battery pack HV leads.
-    ... (The car requests current, in amps.)
-    ... (The QC "follows" the requests, and reports its status.)
-
 ### Setup commands for ELM327
 
     # End-of-line: 0x0D
