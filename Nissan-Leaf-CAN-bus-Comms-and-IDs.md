@@ -7,7 +7,7 @@ As I have a Nissan Leaf Tekna+ (ZE1+ 2020) that is what is considered here.
 As a start, see github repo by DalaTheGreat at https://github.com/dalathegreat/leaf_can_bus_messages  
 and the document referenced in it as [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view) which describes the __request/reply__ mechanism used by Nissan (specifically CAN-bus Id's 0x79B/0x7BB for the Li-Ion Battery Controller) .
 
-There is also a lot of historical information at the MyNissanLeaf forums [LEAF CANbus decoding](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/) and [Active EV-CAN sampling](https://mynissanleaf.com/viewtopic.php?f=44&t=11676) from which much of the following information is gleaned. Much of this information is from the early days of investigating the Nissan CAN-bus messages, and (although fascinating) is spread over a great many forum pages, which is very time-consuming to read.
+There is also a lot of historical information at the MyNissanLeaf forums [LEAF CANbus decoding](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/) and [Active EV-CAN sampling](https://mynissanleaf.com/viewtopic.php?f=44&t=11676) from which much of the following information is gleaned. Much of this information is from the early days of investigating the Nissan CAN-bus messages, and (although fascinating) is spread over a great many forum pages, which can be very time-consuming to read.
 
 ### Active Multi-message queries  
 
@@ -29,18 +29,18 @@ The lower nibble is used for differing information, depending on the frame type
     
 The example below is for the Leaf Tekna+ (2020) for the odometer reading in miles (or perhaps in the units to which the car is set. It does __not__ appear to be always in kilometers, as stated in various places)  See [Leaf2018-CAN.pdf](https://drive.google.com/file/d/1jH9cgm5v23qnqVnmZN3p4TvdaokWKPjM/view) for the query definition.
 
-    Query: 743# 03 22 0E 01 FF FF FF FF
-    Reply: 763# 06 63 0E 01 00 64 6C FF  
+    Query ID: 0x743 03 22 0E 01 FF FF FF FF
+    Reply ID: 0x763 06 63 0E 01 00 64 6C FF  
  
-    0x743 is the query address for the instrument cluster
+    0x743 is the query ID for the instrument cluster
     The first data byte 03 is the ISO-TP header:
     - 0 in the upper 4 bits means that this is a single ISO-TP packet
     - 3 in the lower 4 bits means there are 3 UDS data bytes (22 0E 01):
-    - - 22 is the UDS service ID "Read data by local ID", which takes one 2-byte parameter
-    - - 0E 01 is the local ID, which the instrument cluster interprets as odometer in miles, as per car settings.
+    - - 22 is the UDS service ID "Read data by local ID", which takes one 2-byte parameter (0E 01)
+    - - 0E 01 is the local ID, which the instrument cluster interprets as odometer in miles, (or as per car setting).
     The remaining FF bytes are padding to 8 data bytes
 
-    0x763 is the reply address from the instrument cluster
+    0x763 is the reply ID from the instrument cluster
     The first byte 06 is the ISO-TP header:
     - 0 in the upper 4 bits means that this is a single ISO-TP packet
     - 6 in the lower 4 bits means there are 6 UDS data bytes (63 0E 01 00 64 6C)
@@ -50,7 +50,7 @@ The example below is for the Leaf Tekna+ (2020) for the odometer reading in mile
   
 Another multi-message query which can be readily checked is the car's VIN# from the VCM controller :-
 
-    0797 8 02 21 81 00 00 00 00 00 request (with flow control set accordingly)  
+    0x797 8 02 21 81 00 00 00 00 00 request (with flow control set accordingly)  
     with reply on 79A:- 
     10 15 61 81 53 4A 4E 46
     21 41 41 5A 45 31 55 30
