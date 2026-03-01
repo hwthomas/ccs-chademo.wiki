@@ -26,8 +26,8 @@ Install tcpdump, to be able to log the network traffic in background:
 Clone the two github repositories, and compile the OpenV2Gx EXI decoder/encoder:
 ```
 	cd $home
-	mkdir myprogs
-	cd myprogs
+	mkdir github
+	cd github
 	git clone http://github.com/uhi22/pyPlc
 	git clone http://github.com/uhi22/OpenV2Gx
 	cd OpenV2Gx/Release
@@ -38,7 +38,7 @@ Clone the two github repositories, and compile the OpenV2Gx EXI decoder/encoder:
 
 Test the EXI decoder/encoder
 ```
-	cd $home/myprogs/OpenV2Gx/Release
+	cd $home/github/OpenV2Gx/Release
 	./OpenV2G.exe DD809a0010d0400000c800410c8000
 	./OpenV2G.exe EDB_5555aaaa5555aaaa
 ```
@@ -46,20 +46,20 @@ This should run without error and show the decoded/encoded data in the command w
 
 ## Python Virtual environments
 
-Note: the current RPiOS (debian bookworm, Oct 2025) requires virtual environments to be set up for unmanaged python packages.  
-One possible (and convenient) way of doing this is as follows. 
+Note: the current RPiOS (debian trixie, post-Dec 2025, or bookworm, pre-Oct 2025) requires virtual environments to be set up for unmanaged python packages.  
+One convenient way of doing this is as follows. 
 
     mkdir ~/.venv                     # create hidden directory under ~/ for all virtual environments
-    python3 -m venv ~/.venv/py-env    # create virtual environment py-env
-    ln -s ~/.venv/py-env/bin/activate ~/py-env    # make link 'py-env' to activate the environment  
+    python3 -m venv ~/.venv/ccs-env   # create virtual environment ccsenv
+    ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make link 'ccs-env' to activate the environment  
     
-    source ~/py-env                   # activate the environment from any other directory via link
+    source ~/ccs-env                  # activate the environment 'ccs-env' from any other directory via link
 
 Activating a virtual environment changes the command prompt to show the active environment in parentheses, eg  
 
-``(py-env)myprompt$``  
+``(ccs-env)myprompt$``  
 
-although this will not be shown (even though assumed) in any command lines below  
+although this will not be shown (even though assumed) in any command lines shown below  
 
 ## Python installation checks ##
 
@@ -71,14 +71,14 @@ Pcap-ct requires Python >= 3.8
 
 Install the python library for accessing the network interface.  Also for the superuser (otherwise the import pcap fails).  
 ```
-	cd $home/myprogs/pyPlc
+	cd $home/github/pyPlc
 	python -m pip install --upgrade pcap-ct
 	sudo python -m pip install --upgrade pcap-ct
 ```
 
 Try-out whether the python is able to sniff ethernet packets:
 ```
-	cd $home/myprogs/pyPlc/tests
+	cd $home/github/pyPlc/tests
 	python test_pcap.py
 ```
 Result: Fails due to missing permission. This is normal, we need to run with superuser permissions.
