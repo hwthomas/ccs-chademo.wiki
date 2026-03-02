@@ -5,12 +5,23 @@ Download the OS onto a clean 16Gb SD card using instructions from
 
 https://www.raspberrypi.com/software/operating-systems/
   
-Either the desktop (GUI) or Lite (command prompt) boot may be selected, though the GUI version is perhaps easiest to start with (even though it will be used only with the command prompt), as it comes with python3, Samba, git, etc already installed.
+Either the desktop (GUI) or Lite (command prompt) boot may be selected. The GUI version is perhaps easiest to start with (even though it will be used only with the command prompt), as it comes with python3, Samba, git, etc already installed. The 'Lite' version does not.
 
-In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi, and, for the CAN interface, enable SPI.
+In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi, and, for the CAN interface, enable SPI.  
+  
+A quick note about keeping the system up-to-date.  Regular linux users won't need to be reminded, but it's repeated here because I _still_ keep getting caught out due to the RPi4 not having a connection to an NTP time-server.  This means that when instructions say 'update the system', apt _won't_ update unless the time is correct. Do this first as follows:-  
+   
+```
+        sudo timedatectl set-ntp off        # turn NTP time-server auto-update off, so time can be set manually
+        sudo timedatectl set-time "2025-12-25 10:15:00"    # Xmas day 2025
+        timedatectl status   # check time
+   
+        sudo apt update
+        sudo apt upgrade     # update/upgrade the system, before adding new packages as below  
+```
 
 As CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
-
+  
 Install wireshark
 ```
 	sudo apt-get install wireshark
@@ -23,18 +34,23 @@ Install tcpdump, to be able to log the network traffic in background:
 ```
 
 
-Clone the two github repositories, and compile the OpenV2Gx EXI decoder/encoder:
+Clone these github repositories, and compile the open-plc-utils and the OpenV2Gx EXI decoder/encoder:
 ```
 	cd $home
 	mkdir github
 	cd github
-	git clone http://github.com/uhi22/pyPlc
+	git clone https://github.com/uhi22/pyPlc
+        git clone https://github.com/qca/open-plc-utils
 	git clone http://github.com/uhi22/OpenV2Gx
-	cd OpenV2Gx/Release
-	make
+    
+        cd open-plc-utils
+        make 
+	cd ../OpenV2Gx/Release
+	make  
 ```
-(this may take some minutes)
-(In case you later change something in the code, use `make all` to build again.)
+(this may take some minutes)  
+  
+In case you later change something in the code, use `make all` to build again.  
 
 Test the EXI decoder/encoder
 ```
@@ -42,7 +58,8 @@ Test the EXI decoder/encoder
 	./OpenV2G.exe DD809a0010d0400000c800410c8000
 	./OpenV2G.exe EDB_5555aaaa5555aaaa
 ```
-This should run without error and show the decoded/encoded data in the command window.
+This should run without error and show the decoded/encoded data in the command window.  
+The open-plc-utils commands are described in  [[Qualcomm AR7420 Homeplug Modem Modification]]
 
 ## Python Virtual environments
 
@@ -58,7 +75,7 @@ Activating a virtual environment changes the command prompt to show the active e
 
 ``(ccs-env)myprompt$``  
 
-although this will not be shown (even though assumed) in any command lines shown below  
+although this will _not_ be shown (even though assumed) in any command lines shown below  
 
 ## Python installation checks ##
 
