@@ -46,8 +46,7 @@ This should run without error and show the decoded/encoded data in the command w
 
 ## Python Virtual environments
 
-Note: the current RPiOS (debian trixie, post-Dec 2025, or bookworm, pre-Oct 2025) requires virtual environments to be set up for unmanaged python packages.  
-One convenient way of doing this is as follows. 
+Note: the current RPiOS (debian trixie, post-Dec 2025, or bookworm, pre-Oct 2025) requires virtual environments to be set up for unmanaged python packages.  One convenient way of doing this is as follows. 
 
     mkdir ~/.venv                     # create hidden directory under ~/ for all virtual environments
     python3 -m venv ~/.venv/ccs-env   # create virtual environment ccsenv
