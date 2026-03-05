@@ -9,6 +9,8 @@ Either the desktop (GUI) or Lite (command prompt) boot may be selected. The GUI 
 
 In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi, and, for the CAN interface, enable SPI.  
   
+As CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
+  
 A quick note about keeping the system up-to-date.  Regular linux users won't need to be reminded, but it's repeated here because I _still_ keep getting caught out due to the RPi4 not having a connection to an NTP time-server.  This means that when instructions say 'update the system', apt _won't_ update unless the time is correct. Do this first as follows:-  
    
 ```
@@ -19,9 +21,6 @@ A quick note about keeping the system up-to-date.  Regular linux users won't nee
         sudo apt update
         sudo apt upgrade     # update/upgrade the system, before adding new packages as below  
 ```
-
-As CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
-  
 Install wireshark
 ```
 	sudo apt-get install wireshark
