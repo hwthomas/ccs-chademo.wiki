@@ -33,19 +33,19 @@ Install tcpdump, to be able to log the network traffic in background:
 ```
 
 
-Clone these github repositories, and compile the open-plc-utils and the OpenV2Gx EXI decoder/encoder:
-```
-	cd $home
-	mkdir github
-	cd github
-	git clone https://github.com/uhi22/pyPlc
-        git clone https://github.com/qca/open-plc-utils
-	git clone http://github.com/uhi22/OpenV2Gx
+Clone these github repositories, and compile the open-plc-utils and the OpenV2Gx EXI decoder/encoder:  
+  
+``` cd $home
+    mkdir github
+    cd github
+    git clone https://github.com/uhi22/pyPlc
+    git clone https://github.com/qca/open-plc-utils
+    git clone http://github.com/uhi22/OpenV2Gx
     
-        cd open-plc-utils
-        make 
-	cd ../OpenV2Gx/Release
-	make  
+    cd open-plc-utils
+    make 
+    cd ../OpenV2Gx/Release
+    make  
 ```
 (this may take some minutes)  
   
@@ -62,13 +62,13 @@ The open-plc-utils commands are described in  [[Qualcomm AR7420 Homeplug Modem M
 
 ## Python Virtual environments
 
-Note: the current RPiOS (either debian trixie, post-Dec 2025, or bookworm, pre-Nov 2025) requires virtual environments to be set up for unmanaged python packages.  One convenient way of doing this is as follows. 
+Note: both the current RPiOS (either debian trixie, post-Nov 2025, or bookworm, pre-Nov 2025) require virtual environments to be set up for unmanaged python packages.  One convenient way of doing this is as follows. 
 
     mkdir ~/.venv                     # create hidden directory .venv under ~/ for all virtual environments
     python3 -m venv ~/.venv/ccs-env   # create virtual environment ccs-env in ~/.venv
-    ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make link 'ccs-env' to activate the environment  
+    ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make a link 'ccs-env' to activate the environment  
     
-    source ~/ccs-env                  # activate the environment 'ccs-env' from any other directory via link
+    source ~/ccs-env                  # activate the environment 'ccs-env' from any other directory via the link
 
 Activating a virtual environment changes the command prompt to show the active environment in parentheses, eg  
 
