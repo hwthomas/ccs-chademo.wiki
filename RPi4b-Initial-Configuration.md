@@ -117,6 +117,41 @@ Make some files executable:
     chmod 744 evseNoGui.py
     chmod 744 starter.sh
 ```
+  
+
+## RPi4 NetworkManager and systemd-networkd setup
+
+With standard settings, RPiOS uses NetworkManager to manage the network.  
+  
+the Raspberry tries to find an internet connection on the ethernet port, this means it tries to do things 
+like DHCP and RouterSolicitation. This procedure may disturb the communication between the PEV and EVSE. 
+That's why it is recommended to forbid the Network Manager to care for the eth0.
+
+    
+1. Setup a new connection in NetworkManager  
+```
+    nmcli con add connection.interface-name eth0 type ethernet connection.id ccs
+```
+2. This creates a new `/etc/NetworkManager/system-connections/ccs.nmconnection`  
+
+3. Edit this file, to have
+```
+    [ipv4]
+    method=disabled
+    [ipv6]
+    addr-gen-mode=stable-privacy
+    method=link-local
+```
+4. Restart NetworkManager
+5. nmcli con up CCS
+6. Check which connection the NetworkManager sees:
+```
+    nmcli device status
+    DEVICE         TYPE      STATE         CONNECTION  
+    wlan0          wifi      connected     My wifi 
+    eth0           ethernet  connected     CCS        
+```
+  
 
 As first test, use the simulation mode (no need for modems or other hardware).
 Start the EVSE in simulation mode `sudo python pyPlc.py E S`.
