@@ -91,15 +91,11 @@ Install the python library for accessing the network interface.  Also for the su
 	sudo python -m pip install --upgrade pcap-ct
 ```
 
-Try-out whether the python is able to sniff ethernet packets:
+Try-out whether the python is able to sniff ethernet packets: (needs root permission)
 ```
 	cd $home/github/pyPlc/tests
-	python test_pcap.py
-```
-Result: Fails due to missing permission. This is normal, we need to run with superuser permissions.
-```
 	sudo python test_pcap.py
-```
+```  
 This should run through loops 0 to 9.
 
 Try-out the cooperation of Python with the EXI encoder/decoder:
@@ -119,36 +115,31 @@ Make some files executable:
 ```
   
 
-## RPi4 NetworkManager and systemd-networkd setup
+## RPiOS Network management
 
-With standard settings, RPiOS uses NetworkManager to manage the network.  
-  
-the Raspberry tries to find an internet connection on the ethernet port, this means it tries to do things 
-like DHCP and RouterSolicitation. This procedure may disturb the communication between the PEV and EVSE. 
-That's why it is recommended to forbid the Network Manager to care for the eth0.
-
-    
-1. Setup a new connection in NetworkManager  
+With standard settings, RPiOS uses NetworkManager to manage the network for all interfaces (eth, wlan, can-bus...), but it also installs systemd-networkd as an alternative.  The Homeplug connection between the CCS charger and car uses an Ethernet/Homeplug modem (the AR7420) as a dedicated link, and this must not be disturbed by standard DHCP and DNS network management traffic. Consequently, it is advisable to restrict NetworkManager to the WiFi (wlan0) connection only.  A separate connection (call it 'ccs') can then be used for the Homeplug link.  
+   
+1. Setup a new connection in NetworkManager (which will be stored in /etc/NetworkManager/system-connections/) 
 ```
-    nmcli con add connection.interface-name eth0 type ethernet connection.id ccs
+    nmcli con add connection.interface-name eth0 type ethernet connection.id CCS
 ```
 2. This creates a new `/etc/NetworkManager/system-connections/ccs.nmconnection`  
 
-3. Edit this file, to have
-```
-    [ipv4]
+3. Edit this file, to disable the ipv4 eth0 mode of operation
+  
+``` [ipv4]
     method=disabled
     [ipv6]
     addr-gen-mode=stable-privacy
     method=link-local
 ```
 4. Restart NetworkManager
-5. nmcli con up CCS
+5. nmcli con up ccs
 6. Check which connection the NetworkManager sees:
 ```
     nmcli device status
     DEVICE         TYPE      STATE         CONNECTION  
-    wlan0          wifi      connected     My wifi 
+    wlan0          wifi      connected     MyWifi 
     eth0           ethernet  connected     CCS        
 ```
   
