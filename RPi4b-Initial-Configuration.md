@@ -50,11 +50,11 @@ Clone these github repositories, and compile the open-plc-utils and the OpenV2Gx
   
 In case you later change something in the code, use `make all` to build again.  
 
-Test the EXI decoder/encoder
-```
-	cd $home/github/OpenV2Gx/Release
-	./OpenV2G.exe DD809a0010d0400000c800410c8000
-	./OpenV2G.exe EDB_5555aaaa5555aaaa
+Test the EXI decoder/encoder  
+
+```  cd $home/github/OpenV2Gx/Release
+     ./OpenV2G.exe DD809a0010d0400000c800410c8000
+     ./OpenV2G.exe EDB_5555aaaa5555aaaa
 ```
 This should run without error and show the decoded/encoded data in the command window.  
 The open-plc-utils commands are described in  [[Qualcomm AR7420 Homeplug Modem Modification]]
@@ -63,13 +63,13 @@ The open-plc-utils commands are described in  [[Qualcomm AR7420 Homeplug Modem M
 
 Note: both the current RPiOS (either debian trixie, post-Nov 2025, or bookworm, pre-Nov 2025) require virtual environments to be set up for unmanaged python packages.  One convenient way of doing this is as follows. 
 
-    mkdir ~/.venv                     # create hidden directory .venv under ~/ for all virtual environments
+``` mkdir ~/.venv                     # create hidden directory .venv under ~/ for all virtual environments
     python3 -m venv ~/.venv/ccs-env   # create virtual environment ccs-env in ~/.venv
     ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make a link 'ccs-env' to activate the environment  
     
     source ~/ccs-env                  # activate the environment 'ccs-env' from any other directory via the link
-
-Activating a virtual environment changes the command prompt to show the active environment in parentheses, eg  
+``` 
+Activating a virtual environment changes the command prompt (myprompt$) to show the active environment in parentheses, eg  
 
 ``(ccs-env)myprompt$``  
 
@@ -84,16 +84,16 @@ Pcap-ct requires Python >= 3.8
   
 
 Install the python library for accessing the network interface.  Also for the superuser (otherwise the import pcap fails).  
-```
-	cd $home/github/pyPlc
-	python -m pip install --upgrade pcap-ct
-	sudo python -m pip install --upgrade pcap-ct
+  
+``` cd $home/github/pyPlc
+    python -m pip install --upgrade pcap-ct
+    sudo python -m pip install --upgrade pcap-ct
 ```
 
-Try-out whether the python is able to sniff ethernet packets: (needs root permission)
-```
-	cd $home/github/pyPlc/tests
-	sudo python test_pcap.py
+Try-out whether python is able to sniff ethernet packets: (needs root permission)
+  
+``` cd $home/github/pyPlc/tests
+    sudo python test_pcap.py
 ```  
 This should run through loops 0 to 9.
 
@@ -124,9 +124,10 @@ With standard settings, RPiOS uses NetworkManager to manage the network for all 
 ```
 2. This creates a new `/etc/NetworkManager/system-connections/ccs.nmconnection`  
 
-3. Edit this file, to disable the ipv4 eth0 mode of operation
+3. Edit this file, to disable the ipv4 eth0 mode of operation  
   
-``` [ipv4]
+```
+    [ipv4]
     method=disabled
     [ipv6]
     addr-gen-mode=stable-privacy
