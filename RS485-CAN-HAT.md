@@ -11,7 +11,7 @@ Add this line to the file:
 
   ``dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000``  
 
-This assumes the manufacturer installed a 12 MHz crystal oscillator on your Waveshare RS485/CAN hat. It’s the shiny silver colored and oval shaped component on the edge of the board. The number on it should read 12.000.
+This assumes the manufacturer installed a 12 MHz crystal oscillator on your Waveshare RS485/CAN hat. It’s the shiny silver colored and oval shaped component on the edge of the board. The number on it should read 12.000.  Reboot RPi for these changes to take effect.
 
 One more step, before we can use the Waveshare RS485/CAN hat as a SocketCAN interface on the Raspberry PI: We need to enable SPI communication with the help of the raspi-config tool. Open it by running command:
 
