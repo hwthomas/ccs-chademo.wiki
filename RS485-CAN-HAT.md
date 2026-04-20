@@ -117,9 +117,10 @@ Reboot the system and check that the `systemd-networkd` interface is running, an
 
 ### Install python-can library ### 
 
-Reminder: activate ccs-env local environment before installing python modules (see RPi4 setup page)
-
-  ``$source ~/ccs-env``
-  ``(ccs-env)$pip3 install python-can`` 
+Reminder: activate ccs-env local environment before installing python modules (see RPi4b Initial Configuration)  
+  
+  
+    $source ~/ccs-env  
+    (ccs-env)$pip3 install python-can  
 
 
