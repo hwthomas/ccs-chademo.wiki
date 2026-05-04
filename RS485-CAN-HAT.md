@@ -1,6 +1,6 @@
 ### CAN-bus physical properties ###
   
-All nodes are connected to each other through a physically conventional two-wire bus. The wires are a twisted pair with a 120 Ω (nominal) characteristic impedance.
+All nodes are connected to each other through a physically conventional two-wire bus. The wires are a twisted pair with a 120 Ω (nominal) characteristic impedance.  See https://en.wikipedia.org/wiki/CAN_bus for full details.
 
 This bus uses [differential](https://en.wikipedia.org/wiki/Differential_signaling) [wired-AND](https://en.wikipedia.org/wiki/Wired-AND) signals. Two signals, CAN high (CANH) and CAN low (CANL) are either driven to a "dominant" state with CANH > CANL, or not driven and pulled by passive resistors to a "recessive" state with CANH ≤ CANL. A 0 data bit encodes a dominant state, while a 1 data bit encodes a recessive state, supporting a wired-AND convention, which gives nodes with **lower** ID numbers priority on the bus.
 High-speed CAN bus. ISO 11898-2.
