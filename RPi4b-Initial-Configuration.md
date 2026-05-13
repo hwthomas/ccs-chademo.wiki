@@ -144,9 +144,12 @@ First, check which interfaces NetworkManager is handling (and what they are call
     addr-gen-mode=stable-privacy       (   address1=fe80::e0  eg for a local address )
 
 ```
-5. Restart NetworkManager
-6. nmcli con up ccs
-7. Check NetworkManager status for new connection:
+5. Restart NetworkManager, and bring up ccs connection    
+```
+    sudo systemctl restart NetworkManager  
+    sudo nmcli con up ccs
+```  
+6. Check NetworkManager status for new connection:
 ```
     nmcli device status
     DEVICE         TYPE      STATE         CONNECTION  
@@ -154,11 +157,22 @@ First, check which interfaces NetworkManager is handling (and what they are call
     eth0           ethernet  connected     ccs        
 ```
 
-As a first test, use the simulation mode (no need for modems or other hardware).
-Start the EVSE in simulation mode `sudo python pyPlc.py E S`.
+As a first test, use the simulation mode (no need for modems or other hardware).  
+Start the EVSE in simulation mode `sudo python pyPlc.py E S`  
 Open a second console window, and start here the pev in simulation mode
-`sudo python pyPlc.py P S`.
-We should see how the EVSE and PEV are talking to each other.
+`sudo python pyPlc.py P S`  
+We should see how the EVSE and PEV are talking to each other.  
+
+If you have 2 RPi with the EVSE and PEV HomePlug modems installed, it is straightforward to set manual [ipv6] addresses into each ccs connection, and ping one RPi from the other.  Set the [ipv6] sections as follow:-  
+``` 
+    [ipv6]
+    method=manual
+    address1=fe80::e1            # for EVSE, or address1=fe80::e2 for PEV
+
+    ping -6 -I eth0 fe80::e2     # from EVSE, or vice versa
+```  
+  
+Then try the previous test to see how the EVSE and PEV talk via the HomePlug connection.
 
 ## Sudo-less run of pyPLC
 
