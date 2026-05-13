@@ -11,10 +11,11 @@ In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on th
   
 As CAN-bus communications to the car will be used, a CAN interface (such as the Waveshare RS485 CAN HAT ~ £15) will be needed.
   
-A quick note about keeping the system up-to-date.  Regular linux users won't need to be reminded, but it's repeated here because I _still_ keep getting caught out if the RPi hasn't got ntp set up.  This means that when instructions say 'update the system', apt _won't_ update unless the time is correct. Set the time as follows:-  
-   
-``` 
-        sudo timedatectl set-time "2025-12-25 10:15:00"    # example for Xmas day 2025
+A quick note about keeping the system up-to-date.  Regular linux users won't need to be reminded, but it's repeated here because I _still_ keep getting caught out if the RPi hasn't got ntp set up.  This means that when instructions say 'update the system', apt _won't_ update unless the time is correct. Set the time manually as follows:-   
+  
+```  
+        sudo timedatectl set-ntp false
+        sudo timedatectl set-time "2025-12-25 10:15:00"    # example format for Xmas day 2025
         timedatectl status   # check time
    
         sudo apt update
