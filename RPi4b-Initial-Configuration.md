@@ -159,7 +159,7 @@ First, check which interfaces NetworkManager is handling (and what they are call
 
 As a first test, use the simulation mode (no need for modems or other hardware).  
 Start the EVSE in simulation mode `sudo python pyPlc.py E S`  
-Open a second console window, and start here the pev in simulation mode
+Open a second console window, and start here the PEV in simulation mode
 `sudo python pyPlc.py P S`  
 We should see how the EVSE and PEV are talking to each other.  
 
@@ -172,16 +172,20 @@ If you have 2 RPi with the EVSE and PEV HomePlug modems installed, it is straigh
     ping -6 -I eth0 fe80::e2     # from EVSE, or vice versa
 ```  
   
-Then try the previous test to see how the EVSE and PEV talk via the HomePlug connection.
+Then try the previous test, on separate EVSE and PEV RPi's, to see how the EVSE and PEV talk via the HomePlug connection.
 
 ## Sudo-less run of pyPLC
 
 The access to the ethernet raw data requires sudo. To avoid this, the following setting may help:
-- Find out the path of python: `which python`. This gives something like /usr/bin/python
-- Find out the "real" name of the python. The above /usr/bin/python may be a link, but we need the location where it points to.
-`ls -al /usr/bin | grep python`  This shows e.g. that python is a link to python3, and python3 is a link to python3.9, and this is the real file.
+- Find out the path of python: `which python`. This gives something like **/usr/bin/python**
+- Find out the "real" name of the python. The above `/usr/bin/python` may be a link, but we need the location where it points to.  
+  
+`ls -al /usr/bin | grep python`      **python -> python3** ; **python3 -> python3.11**
+
+This shows that python is a link to python3, and python3 is a link to python3.11, and this is the real file.  
 - Give python the permission to access the raw ethernet traffic,  
-  `sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.9`  
+  
+  `sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11`  
 
 (discussed in https://github.com/SmartEVSE/SmartEVSE-3/issues/25#issuecomment-1563519025)
 - When this was done, the `python pyPlc.py E` etc work without `sudo`.
