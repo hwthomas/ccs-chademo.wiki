@@ -5,7 +5,7 @@ Download the OS onto a clean 16/32Gb SD card using instructions from
 
 https://www.raspberrypi.com/software/operating-systems/
   
-Either the desktop (GUI) or Lite (command prompt) boot may be selected. The GUI version is perhaps easiest to start with (even though it will be used only with the command prompt), as it comes with python3, Samba, git, etc already installed. The 'Lite' version does not.
+Either the desktop (GUI) or Lite (command prompt) boot may be selected. The GUI version is perhaps easiest to start with (even though it will be used only with the command prompt), as it comes with python3, Samba, git, etc already installed. The 'Lite' version does not. Also, as of Jan 2026, RPiOS is available based on Debian 12 (Bookworm), or Debian 13 (Trixie).  Currently (May, 2026), there is a fault with the kernel CAN drivers in Trixie, so if a hardware CAN board is being used to talk to a car, use the Bookworm distribution.
 
 In `raspi-config` enable SSH, in order to work remotely (in terminal mode) on the RPi, and, for the CAN interface, enable SPI.  
   
