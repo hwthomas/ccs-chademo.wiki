@@ -86,13 +86,24 @@ Pcap-ct requires Python >= 3.8
 
 Install the python library for accessing the network interface.  Also for the superuser (otherwise the import pcap fails).  
   
-``` cd $home/github/pyPlc
+```  
+    cd $home/github/pyPlc
     python -m pip install --upgrade pcap-ct
     sudo python -m pip install --upgrade pcap-ct
 ```
 
-Try-out whether python is able to sniff ethernet packets: (needs root permission)
-  
+Try-out whether python is able to sniff ethernet packets: (needs root permission)  
+``` 
+    cd $home/myprogs/pyPlc/tests
+    python test_pcap.py  
+```
+Result: Fails due to missing permission. This is normal, we need to run with superuser permissions.
+```  
+       sudo python test_pcap.py
+```
+This should run through loops 0 to 9.
+
+ 
 ``` cd $home/github/pyPlc/tests
     sudo python test_pcap.py
 ```  
