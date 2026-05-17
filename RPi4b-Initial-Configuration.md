@@ -94,19 +94,33 @@ Install the python library for accessing the network interface.  Also for the su
 ```  
     cd $home/github/pyPlc
     python -m pip install --upgrade pcap-ct
-    sudo python -m pip install --upgrade pcap-ct  # is this necessary in a virtual environment? check
 ```
+  
+### Give python interpreter the ability to do some things with root permissions ###
 
-Try-out whether python is able to sniff ethernet packets: (needs root permission)   
+First, find the binary that `python` ultimately points to:  
+
+```which python`     # returns eg  `~/.venv/ccs/bin/python```
+  
+This will be a link, or series of links, via the virtual environment eg  `/home/username/.venv/ccs/bin/python`
+
+Follow these links to the actual python binary  
+
+```  
+    ls -al ~/.venv/ccs/bin | grep python
+    python  ->  python3  ->  /usr/bin/python3 -> /usr/bin/python3.11  
+```    
+Give python the permission to access the raw ethernet traffic,  
+  
+```  
+    $sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11`  
+```  
+
+Try-out whether python is able to sniff ethernet packets: (needs the above root permission)   
  
 ``` 
     cd $home/github/pyPlc/tests
     python test_pcap.py  
-```
-Result: Fails due to missing permission. This is normal, we need to run with superuser permissions.  
-
-```  
-    sudo python test_pcap.py
 ```
 This should run through loops 0 to 9.
 
