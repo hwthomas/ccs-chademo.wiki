@@ -112,7 +112,6 @@ Follow these links to the actual python binary
     python  ->  python3  ->  /usr/bin/python3 -> /usr/bin/python3.11  
 ```    
 Give python permission to access raw ethernet traffic    
-(discussed in https://github.com/SmartEVSE/SmartEVSE-3/issues/25   # issuecomment-1563519025)
   
 ```  
     sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11`  
