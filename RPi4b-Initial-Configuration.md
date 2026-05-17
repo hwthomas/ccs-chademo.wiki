@@ -35,7 +35,8 @@ Install tcpdump, to be able to log the network traffic in background:
 
 Clone these github repositories, and compile the open-plc-utils and the OpenV2Gx EXI decoder/encoder:  
   
-``` cd $home
+``` 
+    cd $home
     mkdir github
     cd github
     git clone https://github.com/uhi22/pyPlc
@@ -53,7 +54,8 @@ In case you later change something in the code, use `make all` to build again.
 
 Test the EXI decoder/encoder  
 
-```  cd $home/github/OpenV2Gx/Release
+```
+     cd $home/github/OpenV2Gx/Release
      ./OpenV2G.exe DD809a0010d0400000c800410c8000
      ./OpenV2G.exe EDB_5555aaaa5555aaaa
 ```
@@ -64,7 +66,8 @@ The open-plc-utils commands are described in  [[Qualcomm AR7420 Homeplug Modem M
 
 Note: both the current RPiOS (either debian trixie, post-Nov 2025, or bookworm, pre-Nov 2025) require virtual environments to be set up for unmanaged python packages.  One convenient way of doing this is as follows. 
 
-``` mkdir ~/.venv                     # create hidden directory .venv under ~/ for all virtual environments
+```
+    mkdir ~/.venv                     # create hidden directory .venv under ~/ for all virtual environments
     python3 -m venv ~/.venv/ccs-env   # create virtual environment ccs-env in ~/.venv
     ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make a link 'ccs-env' to activate the environment  
     
@@ -72,7 +75,9 @@ Note: both the current RPiOS (either debian trixie, post-Nov 2025, or bookworm, 
 ``` 
 Activating a virtual environment changes the command prompt (myprompt$) to show the active environment in parentheses, eg  
 
-``(ccs-env)myprompt$``  
+```
+   (ccs-env)myprompt$
+```  
 
 although this will _not_ be shown (even though assumed) in any command lines shown below  
 
@@ -89,35 +94,33 @@ Install the python library for accessing the network interface.  Also for the su
 ```  
     cd $home/github/pyPlc
     python -m pip install --upgrade pcap-ct
-    sudo python -m pip install --upgrade pcap-ct
+    sudo python -m pip install --upgrade pcap-ct  # is this necessary in a virtual environment? check
 ```
 
-Try-out whether python is able to sniff ethernet packets: (needs root permission)  
+Try-out whether python is able to sniff ethernet packets: (needs root permission)   
+ 
 ``` 
-    cd $home/myprogs/pyPlc/tests
+    cd $home/github/pyPlc/tests
     python test_pcap.py  
 ```
-Result: Fails due to missing permission. This is normal, we need to run with superuser permissions.
-```  
-       sudo python test_pcap.py
-```
-This should run through loops 0 to 9.
+Result: Fails due to missing permission. This is normal, we need to run with superuser permissions.  
 
- 
-``` cd $home/github/pyPlc/tests
+```  
     sudo python test_pcap.py
-```  
+```
 This should run through loops 0 to 9.
 
-Try-out the cooperation of Python with the EXI encoder/decoder:
+Try-out the cooperation of Python with the EXI encoder/decoder:  
+
 ```
-	python exiConnector.py
+    python exiConnector.py
 ```
 This should run some decoder/encoder tests and report in the end "Number of fails: 0".
 
 Copy the pyPlc/doc/pyPlc.ini.template into the same directory as pyPlc.py, and rename it to pyPlc.ini. Edit the settings in this file as you need.
 
-Make some files executable:
+Make some files executable:  
+
 ```
     chmod 744 c55*
     chmod 744 pevNoGui.py
