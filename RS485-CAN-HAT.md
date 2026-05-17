@@ -1,4 +1,8 @@
-### CAN-bus physical properties ###
+### Important RPiOS Note ###  
+  
+As from Jan 2026, the latest version of RPiOS is based on Debian 13 (Trixie) rather than the earlier Debian 12 (Bookworm). However, at the present time (15th May 2026), there is an error in the CAN kernel driver, which results in the wrong clock divider value being used for the Waveshare RS485/CAN HAT board.  Consequently, the CAN bit-rate is also wrong, and will not communicate with a board running Bookworm (or a car, using the CAN 500000 bitrate).  Until this problem has been fixed, do not use the Trixie RPiOS donwload.  I have informed Waveshare technical department, but they are not responsible for the Trixie kernel driver. Does anyone know who should be informed?
+
+## CAN-bus physical properties ##
   
 All nodes are connected to each other through a physically conventional two-wire bus. The wires are a twisted pair with a 120 Ω (nominal) characteristic impedance.  See https://en.wikipedia.org/wiki/CAN_bus for full details.
 
