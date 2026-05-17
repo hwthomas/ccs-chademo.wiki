@@ -146,6 +146,8 @@ Make some files executable:
 
 ## RPiOS Network management
 
+Note - CAN-bus is most easily handled using __systemd-networkd__ to manage a SocketCAN network interface, and details are included on the RS485/CAN HAT page of this Wiki.  
+  
 With standard settings, RPiOS uses NetworkManager to manage the network for all interfaces (eth, wlan, can-bus...), but it also installs systemd-networkd as an alternative.  The Homeplug connection between the CCS charger and car uses an Ethernet/Homeplug modem (the AR7420) as a dedicated link, and this must not be disturbed by standard DHCP and DNS network management traffic. Consequently, it is advisable to restrict NetworkManager to the WiFi (wlan0) connection only.  A separate connection (call it 'ccs') can then be used for the Homeplug link on the ethernet interface.  
   
 First, check which interfaces NetworkManager is handling (and what they are called):  
