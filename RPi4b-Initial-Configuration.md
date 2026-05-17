@@ -64,19 +64,20 @@ The open-plc-utils commands are described in  [[Qualcomm AR7420 Homeplug Modem M
 
 ## Python Virtual environments
 
-Note: both the current RPiOS (either debian trixie, post-Nov 2025, or bookworm, pre-Nov 2025) require virtual environments to be set up for unmanaged python packages.  One convenient way of doing this is as follows. 
+Note: both the current RPiOS (either debian trixie, post-Nov 2025, or bookworm, pre-Nov 2025) require virtual environments   
+to be set up for unmanaged python packages.  One convenient way of doing this is as follows. 
 
 ```
-    mkdir ~/.venv                     # create hidden directory .venv under ~/ for all virtual environments
+    mkdir ~/.venv                     # make hidden directory .venv under ~/ for all virtual environments
     python3 -m venv ~/.venv/ccs-env   # create virtual environment ccs-env in ~/.venv
-    ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make a link 'ccs-env' to activate the environment  
+    ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make link 'ccs-env' to activate the environment  
     
-    source ~/ccs-env                  # activate the environment 'ccs-env' from any other directory via the link
+    source ~/ccs-env                  # activate environment 'ccs-env' from any other directory via the link
 ``` 
 Activating a virtual environment changes the command prompt (myprompt$) to show the active environment in parentheses, eg  
 
 ```
-   (ccs-env)myprompt$
+    (ccs-env)myprompt$
 ```  
 
 although this will _not_ be shown (even though assumed) in any command lines shown below  
@@ -103,7 +104,7 @@ First, find the binary that `python` ultimately points to:
 ```which python`     # returns eg  `~/.venv/ccs/bin/python```
   
 This will be a link, or series of links, via the virtual environment eg  `/home/username/.venv/ccs/bin/python`
-
+  
 Follow these links to the actual python binary  
 
 ```  
@@ -113,7 +114,7 @@ Follow these links to the actual python binary
 Give python the permission to access the raw ethernet traffic,  
   
 ```  
-    $sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11`  
+    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11`  
 ```  
 
 Try-out whether python is able to sniff ethernet packets: (needs the above root permission)   
