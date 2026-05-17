@@ -97,7 +97,7 @@ Install the python library for accessing the network interface.  Also for the su
     python -m pip install --upgrade pcap-ct
 ```
   
-### Give python interpreter the ability to do some things with root permissions ###
+### Give python permission to access raw ethernet traffic ###
 
 First, find the binary that `python` ultimately points to:  
 
@@ -111,7 +111,7 @@ Follow these links to the actual python binary
     ls -al ~/.venv/ccs/bin | grep python
     python  ->  python3  ->  /usr/bin/python3 -> /usr/bin/python3.11  
 ```    
-Give python the permission to access the raw ethernet traffic,  
+Give python permission to access raw ethernet traffic,  
   
 ```  
     sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11`  
