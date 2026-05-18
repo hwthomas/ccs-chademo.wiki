@@ -101,9 +101,9 @@ Install the python library for accessing the network interface.  Also for the su
 
 First, find the binary that `python` ultimately points to:  
 
-```which python`     # returns eg  `~/.venv/ccs/bin/python```
+``` which python      # returns eg  ~/.venv/ccs/bin/python ```
   
-This will be a link, or series of links, via the virtual environment eg  `/home/username/.venv/ccs/bin/python`
+This will be a link, or series of links, via the virtual environment eg  `/~.venv/ccs/bin/python`
   
 Follow these links to the actual python binary  
 
@@ -114,7 +114,7 @@ Follow these links to the actual python binary
 Give python permission to access raw ethernet traffic    
   
 ```  
-    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11`  
+    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11    
 ```  
 
 Try-out whether python is able to sniff ethernet packets: (needs the above root permission)   
