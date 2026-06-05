@@ -128,7 +128,8 @@ Add the following lines to this `80-can.network` file, and save.
     RestartSec=100mS
 
 Reboot the system and check that the `systemd-networkd` interface is running, and with the correct parameters
-
+  
+    systemctl --type=service --state=running
     ip addr | grep "can"  
     ip -details link show can0  
 
