@@ -72,7 +72,7 @@ to be set up for unmanaged python packages.  One convenient way of doing this is
     python3 -m venv ~/.venv/ccs-env   # create virtual environment ccs-env in ~/.venv
     ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make link 'ccs-env' to activate the environment  
     
-    . ~/ccs-env                       # (don't forget space after '.') activate 'ccs-env' via link
+    . ~/ccs-env                       # (don't forget space after '.' !) activate 'ccs-env' via link
 ``` 
 Activating a virtual environment changes the command prompt (myprompt$) to show the active environment in parentheses, eg  
 
@@ -114,14 +114,14 @@ Follow these links to the actual python binary
 Give python permission to access raw ethernet traffic    
   
 ```  
-    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11    
+    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11    # (or python3.13 in 'Trixie' RPiOS)
 ```  
 
 Try-out whether python is able to sniff ethernet packets: (needs the above root permission)   
  
 ``` 
-    cd $home/github/pyPlc/tests
-    python test_pcap.py  
+    cd $home/github/pyPlc
+    python tests/test_pcap.py  
 ```
 This should run through loops 0 to 9.
 
