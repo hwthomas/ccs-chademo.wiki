@@ -17,6 +17,7 @@ A quick note about keeping the system up-to-date.  Regular linux users won't nee
         sudo timedatectl set-ntp false
         sudo timedatectl set-time "2025-12-25 10:15:00"    # example format for Xmas day 2025
         timedatectl status   # check time
+        sudo timedatectl set-ntp true    # turn ntp back on (if installed)
    
         sudo apt update
         sudo apt upgrade     # update/upgrade the system, before adding new packages as below  
@@ -90,7 +91,7 @@ Check python version
 Pcap-ct requires Python >= 3.8
   
 
-Install the python library for accessing the network interface.  Also for the superuser (otherwise the import pcap fails).  
+Install the python library for accessing the network interface.  
   
 ```  
     cd $home/github/pyPlc
@@ -109,15 +110,15 @@ Follow these links to the actual python binary
 
 ```  
     ls -al ~/.venv/ccs/bin | grep python
-    python  ->  python3  ->  /usr/bin/python3 -> /usr/bin/python3.11  
+    python  ->  python3  ->  /usr/bin/python3 -> /usr/bin/python3.11     # (or python3.13 in RPiOS 'Trixie') 
 ```    
 Give python permission to access raw ethernet traffic    
   
 ```  
-    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11    # (or python3.13 in 'Trixie' RPiOS)
+    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python3.11  
 ```  
 
-Try-out whether python is able to sniff ethernet packets: (needs the above root permission)   
+Try-out whether python is able to sniff ethernet packets:     
  
 ``` 
     cd $home/github/pyPlc
@@ -148,7 +149,7 @@ Make some files executable:
 
 Note - CAN-bus is most easily handled using __systemd-networkd__ to manage a SocketCAN network interface, and details are included on the RS485/CAN HAT page of this Wiki.  
   
-With standard settings, RPiOS uses NetworkManager to manage the network for all interfaces (eth, wlan, can-bus...), but it also installs systemd-networkd as an alternative.  The Homeplug connection between the CCS charger and car uses an Ethernet/Homeplug modem (the AR7420) as a dedicated link, and this must not be disturbed by standard DHCP and DNS network management traffic. Consequently, it is advisable to restrict NetworkManager to the WiFi (wlan0) connection only.  A separate connection (call it 'ccs') can then be used for the Homeplug link on the ethernet interface.  
+With standard settings, RPiOS uses NetworkManager to manage the network for all interfaces (eth, wlan, can-bus...), but it also installs systemd-networkd as an alternative.  The Homeplug connection between the CCS charger and car uses an Ethernet/Homeplug modem (the AR7420) as a dedicated link, and this must not be disturbed by standard DHCP and DNS network management traffic. Consequently, it is advisable to restrict NetworkManager to the WiFi (wlan0) connection only.  A separate connection (call it 'ccs') can then be used for the Homeplug link on the ethernet interface, as follows.  
   
 First, check which interfaces NetworkManager is handling (and what they are called):  
 
