@@ -72,7 +72,7 @@ to be set up for unmanaged python packages.  One convenient way of doing this is
     python3 -m venv ~/.venv/ccs-env   # create virtual environment ccs-env in ~/.venv
     ln -s ~/.venv/ccs-env/bin/activate ~/ccs-env    # make link 'ccs-env' to activate the environment  
     
-    source ~/ccs-env                  # activate environment 'ccs-env' from any other directory via the link
+    . ~/ccs-env                       # (don't forget space after '.') activate 'ccs-env' via link
 ``` 
 Activating a virtual environment changes the command prompt (myprompt$) to show the active environment in parentheses, eg  
 
