@@ -89,16 +89,16 @@ If you only have a single RS485/CAN module attached to the RPi, and you monitor 
 You can run ``candump`` in another terminal at the same time, to see the transmitted message on the CAN bus, but - this doesn't seem to work at the moment, and ``candump`` will hang until it sees a message from another node.
 
 
-__Note that you need to perform the above steps each time you reboot your Raspberry PI__
+__Note that the above steps must be carried out each time the Raspberry PI is rebooted__
 
-ie  
- 
-    sudo modprobe can  
+ie    
+ ```sudo modprobe can  
     sudo modprobe can_raw  
     sudo ip link set can0 type can bitrate 500000 restart-ms 100  
-    sudo ip link set up can0  
+    sudo ip link set up can0
+ ```  
 
-Luckily, you can automatic these steps, as follows.  
+These steps can be automated, as follows.  
 
 First, add a file to the ``/etc/modules-load.d/`` directory (needs root permissions) so that the `can` and `can_raw`  SocketCAN kernel modules are loaded at boot time.  
 
@@ -140,7 +140,7 @@ Reboot the system and check that the `systemd-networkd` interface is running, an
 Reminder: activate ccs-env local environment before installing python modules (see RPi4b Initial Configuration)  
   
   
-    $source ~/ccs-env  
+    $. ~/ccs-env  
     (ccs-env)$pip3 install python-can  
 
 
