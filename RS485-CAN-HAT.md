@@ -2,7 +2,7 @@
   
 From Jan 2026, the latest version of RPiOS is based on Debian 13 (Trixie) rather than the earlier Debian 12 (Bookworm).  
 Early releases of Trixie, with the 6.12.75 kernel, did not handle the CAN drivers and the Waveshare RS485/CAN HAT correctly.  
-This has been corrected, and the RPiOS (64-bit) release of June 18 2026 should now be used (kernel 6.18.34+rpt-rpi-v8)
+This has now been fixed, and the RPiOS (64-bit) release of June-18-2026 (or later) should now be used (kernel 6.18.34+rpt-rpi-v8)
   
 ## CAN-bus physical properties ##
   
