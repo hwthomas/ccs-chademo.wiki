@@ -168,15 +168,16 @@ First, check which interfaces NetworkManager is handling (and what they are call
 ```
 3. This creates a new `/etc/NetworkManager/system-connections/ccs.nmconnection` entry
 
-4. Edit this file, to disable the ipv4 eth0 mode of operation, and set [ipv6] details
+4. Edit this file, to disable the ipv4 eth0 mode of operation, and set [ipv6] details.
+   Manual addressing has the advantage that you know the ipv6 addresses independently of any router (DHCP) choices.
   
 ```
     [ipv4]
-    method=disabled
-    [ipv6]
-    method=link-local                  (or method=manual, if using fixed ip addresses)
-    addr-gen-mode=stable-privacy       (   address1=fe80::e0  eg for a local address )
+    method=disabled 
 
+    [ipv6]
+    method=manual                      (to set a fixed ipv6 address)
+    address1=fe80::e0                  (for a link-local {non-routed} ipv6 address )
 ```
 5. Restart NetworkManager, and bring up ccs connection    
 ```
@@ -191,13 +192,9 @@ First, check which interfaces NetworkManager is handling (and what they are call
     eth0           ethernet  connected     ccs        
 ```
 
-As a first test, use the simulation mode (no need for modems or other hardware).  
-Start the EVSE in simulation mode `sudo python pyPlc.py E S`  
-Open a second console window, and start here the PEV in simulation mode
-`sudo python pyPlc.py P S`  
-We should see how the EVSE and PEV are talking to each other.  
-
-If you have 2 RPi with the EVSE and PEV HomePlug modems installed, it is straightforward to set manual [ipv6] addresses into each ccs connection, and ping one RPi from the other.  Set the [ipv6] sections as follow:-  
+Now, if you have 2 RPi with the EVSE and PEV HomePlug modems installed, with manual [ipv6] addresses set in each ccs connection, SSH into one RPi and ping the other one (via the ethernet link and HomePlug connections) as the simplest possible connection test.
+  
+Set the [ipv6] sections as follow:-  
 ``` 
     [ipv6]
     method=manual
@@ -205,8 +202,20 @@ If you have 2 RPi with the EVSE and PEV HomePlug modems installed, it is straigh
 
     ping -6 -I eth0 fe80::e2     # from EVSE, or vice versa
 ```  
+ 
+
+Once the HomePlug connections have been tested, ...
+ 
+### Simplest test of EVSE and PEV sequences ###
   
+
+As a first test, use the simulation mode (no need for modems or other hardware).  
+Start the EVSE in simulation mode `sudo python pyPlc.py E S`  
+Open a second console window, and start here the PEV in simulation mode
+`sudo python pyPlc.py P S`  
+We should see how the EVSE and PEV are talking to each other.  
 Then try the previous test, on separate EVSE and PEV RPi's, to see how the EVSE and PEV talk via the HomePlug connection.
+  
   
 ## Auto-start of the PEV software
 
