@@ -145,6 +145,14 @@ Make some files executable:
     chmod 744 evseNoGui.py
     chmod 744 starter.sh
 ```
+Install HTTP Requests  
+  
+This is only used in EVSE mode, but is a useful package, and saves conditional installation in pyPlc.ini  
+  
+```
+python -m pip install requests
+```  
+
   
 
 ## RPiOS Network management
