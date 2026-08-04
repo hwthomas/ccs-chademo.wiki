@@ -20,9 +20,11 @@ This is a page collecting useful references.  It may be updated frequently
   
   
 5.  (https://support.industry.siemens.com/cs/attachments/109779961/FB_CHAdeMO_en-US_20210118AB.pdf)  
+  
     Manual for Siemens PLC Function block for use in a CHAdeMO charger program  
   
 6.  (https://www.scribd.com/document/730164010/CCS-Type-2-User-Guide-Zero-EV)  
+  
      Manual for a CCS2 charger 'kit' with useful pre-charge contactor and resistor detail  
   
 7.  (https://openinverter.org/forum/viewtopic.php?t=2262&start=200)  Johu Lab update #73: CCS tests up to PreCharge  
