@@ -48,6 +48,7 @@ There is also the possibility of CCS2 shutdown (as a low-level, hardwired interl
 1.  (https://www.scribd.com/document/839117905/Design-and-implementation-of-a-CHAdeMO-Interface-on-board-vehicle-for-vehicle-to-grid)  
   
 2.  (https://support.industry.siemens.com/cs/attachments/109779961/FB_CHAdeMO_en-US_20210118AB.pdf)  
+    Manual for Siemens PLC Function block for use in a CHAdeMO charger program  
   
 3.  (https://openinverter.org/wiki/BMW_I3_Fast_Charging_LIM_Module#Signaling_circuit)  
   
@@ -65,12 +66,4 @@ There is also the possibility of CCS2 shutdown (as a low-level, hardwired interl
   
 8.  (https://www.scribd.com/document/730164010/CCS-Type-2-User-Guide-Zero-EV)  
      Manual for a CCS2 charger 'kit' with useful pre-charge detail  
- 
-  
-
-  
- 
-
-   
-
   
