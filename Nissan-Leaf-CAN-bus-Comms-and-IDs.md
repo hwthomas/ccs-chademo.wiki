@@ -72,7 +72,13 @@ For example, sending the following request to the instrument controller:-
     - 3 in the lower 4 bits means there are 3 UDS data bytes (7F 21 11)
     - 7F is the error indicator
     - 21 is the request that caused the error
-    - 11 is the error type code (meaning is not known in more detail)
+    - 11 is the error type code (meaning is not known in more detail)  
+  
+There is also a note about 'wake-up' messages in [LEAF CANbus decoding](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/), as follows:-  
+  
+"It is possible that newer batteries need one of the wake-up messages (0x603, 0x605, 0x607, 0x679, 0x68C) to start actualizing their data. All of those wake-up messages are just that CAN ID, DLC=1, data=0."  
+  
+I don't know whether this is just for the Active polling messages, but will update here if I find out.  
 
 ### Leaf CAN-buses  
 
