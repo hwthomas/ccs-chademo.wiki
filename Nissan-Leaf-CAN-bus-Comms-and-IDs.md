@@ -9,6 +9,8 @@ and the document referenced in it as [Leaf2018-CAN.pdf](https://drive.google.com
 
 There is also a lot of historical information at the MyNissanLeaf forums [LEAF CANbus decoding](https://mynissanleaf.com/threads/leaf-canbus-decoding-open-discussion.4131/) and [Active EV-CAN sampling](https://mynissanleaf.com/viewtopic.php?f=44&t=11676) from which much of the following information is gleaned. Much of this information is from the early days of investigating the Nissan CAN-bus messages, and (although fascinating) is spread over a great many forum pages, which can be very time-consuming to read.
 
+![CAN-bus frame layout](images/CAN-bus-frame.png)
+
 ### Active Multi-message queries  
 
 The LEAF uses standard 11-bit CAN frames exclusively (no 29-bit extended frames). As well as repeated individual messages which are ongoing on the CAN-buses (and can be passively monitored), active queries can be sent which trigger a multi-message response from the controller being addressed.
