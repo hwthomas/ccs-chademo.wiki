@@ -19,7 +19,7 @@ __CHAdeMO pin connections__  (Colours used are nominal)
 Pin 1 - FG (Bn): GND / 0v   
 Pin 2 - SS1 (Rd): Charge sequence signal 1  
 Pin 3 - N/C (-): No connection   
-Pin 4 - DCP (Bn): Vehicle charge permission  
+Pin 4 - DCP (Ye): Vehicle charge permission  
 Pin 5 - DC 400v -ve  
 Pin 6 - DC 400v +ve     
 Pin 7 - PP (Gn): Connector proximity detection    
