@@ -13,7 +13,7 @@ This is a page collecting useful references.  It may be updated frequently
   
 3.  (https://openinverter.org/wiki/BMW_I3_Fast_Charging_LIM_Module#Signaling_circuit)  
   
-4.  (https://openinverter.org/forum/download/file.php?id=1712&sid=59cf27578e4021c1e6dc01c73f46d8ee)  
+4.  (https://en.eeworld.com.cn/news/qrs/eic683730.html)  
     Describes the details of CCS charge sequence in a very comprehensive presentation  
        
 5. (https://tesla.o.auroraobjects.eu/Design_Guide_Combined_Charging_System_V3_1_1.pdf)  
