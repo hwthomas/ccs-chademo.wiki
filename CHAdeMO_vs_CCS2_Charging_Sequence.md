@@ -32,8 +32,9 @@ The start-up sequence operates through specific interlocking checkpoints:
   [1] (https://cdn.vector.com/cms/content/events/2021/vTES21/2_Testing_Day_E-Mobility/12_Slides_Dominik_HUSSFELDT_VAZQUEZ_Vector_Testing_Day_02_EN.pdf), 
   [2] (https://www.researchgate.net/publication/294708104_Safety_design_of_CHAdeMO_quick_charging_system)
     
-Normal Shutdown Sequence
-requested charging current to 0 A. The charger ramps its output current down to zero, 
+Normal Shutdown Sequence  
+  
+Requested charging current to 0 A. The charger ramps its output current down to zero, 
 verifies the actual line current is near zero, and drops its internal relays. The vehicle then
 opens its main contactors under zero-current conditions (no-load) to preserve 
 contactor life.
