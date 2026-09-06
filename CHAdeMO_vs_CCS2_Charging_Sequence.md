@@ -1,4 +1,4 @@
-CHAdeMO Charging Sequence (from AI search)
+### CHAdeMO Charging Sequence (from AI search)
 
 The Contactor Activation Sequence
 
@@ -33,7 +33,7 @@ Requested charging current set to 0 A. The charger ramps its output current down
   
   
 
-CCS2 Charging Sequence (from AI search)
+### CCS2 Charging Sequence (from AI search)
 
 In the IEC 61851-23 standard, the timing and control sequences for the DC fast charging interface
 —specifically regarding contactor closing and opening—are split based on the designated architecture
@@ -68,7 +68,8 @@ When a fault occurs (such as an insulation monitoring trip, interlock loop break
   
 Contactor Safety: While contactors are opened rapidly in an emergency, the protocols actively attempt to drop power electronically first to prevent breaking full load current physically, which would weld or damage the contactor contacts.  
   
-     4. Detailed Sequence Information by System AnnexesThe concrete technical timing charts, flowcharts, and exact millisecond thresholds for these sequences are detailed in the standard's specific annexes: 
+     4. Detailed Sequence Information by System Annexes  
+The concrete technical timing charts, flowcharts, and exact millisecond thresholds for these sequences are detailed in the standard's specific annexes:  
      [1] (https://en.eeworld.com.cn/news/qrs/eic683730.html), 
      [2] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)
      Annex AA: Specifications and timing for System A.
