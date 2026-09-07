@@ -81,15 +81,17 @@ Contactor Safety: While contactors are opened rapidly in an emergency, the proto
 4. Detailed Sequence Information by System Annexes  
 
 The concrete technical timing charts, flowcharts, and exact millisecond thresholds for these sequences are detailed in the standard's specific annexes:  
-     [1] (https://en.eeworld.com.cn/news/qrs/eic683730.html)   
+     [1] (https://en.eeworld.com.cn/news/qrs/eic683730.html)     
      [2] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)  
-     Annex AA: Specifications and timing for System A.  
-     Annex BB: Specifications and timing for System B.  
-     Annex CC: Detailed sequence diagrams, timing tolerances, and state transition requirements for System C.  
- 
-     [1] (https://webstore.iec.ch/en/publication/32973)   
-     [2] (https://nvdungx.github.io/charging-standard/)   
-     [3] (https://en.eeworld.com.cn/news/qrs/eic683730.html)   
-     [4] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)  
+  
+Annex AA: Specifications and timing for System A.  
+Annex BB: Specifications and timing for System B.  
+Annex CC: Detailed sequence diagrams, timing tolerances, and state transition requirements for System C. 
+  
+[1] (https://webstore.iec.ch/en/publication/32973)      
+[2] (https://nvdungx.github.io/charging-standard/)    
+[3] (https://en.eeworld.com.cn/news/qrs/eic683730.html)    
+[4] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)  
+
 
 
