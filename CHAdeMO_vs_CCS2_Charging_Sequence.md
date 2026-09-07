@@ -78,20 +78,22 @@ When a fault occurs (such as an insulation monitoring trip, interlock loop break
   
 Contactor Safety: While contactors are opened rapidly in an emergency, the protocols actively attempt to drop power electronically first to prevent breaking full load current physically, which would weld or damage the contactor contacts.  
   
-4. Detailed Sequence Information by System Annexes  
+4. Detailed Information in System Annexes  
 
-The concrete technical timing charts, flowcharts, and exact millisecond thresholds for these sequences are detailed in the standard's specific annexes:  
-     [1] (https://en.eeworld.com.cn/news/qrs/eic683730.html)     
-     [2] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)  
+The timing, flowcharts, and thresholds for these sequences are detailed in the standard's specific annexes:  
+Annex AA: Specifications and timing for System A. (CHAdeMO)  
+Annex BB: Specifications and timing for System B. (GB/T)  
+Annex CC: Specifications and timing for System C. (CCS2)    
   
-Annex AA: Specifications and timing for System A.  
-Annex BB: Specifications and timing for System B.  
-Annex CC: Detailed sequence diagrams, timing tolerances, and state transition requirements for System C. 
+[1] IEC 61851-23 standard (https://webstore.iec.ch/en/publication/32973)  
+
+More explanatory walk-throughs are in the following:-  
   
-[1] (https://webstore.iec.ch/en/publication/32973)      
-[2] (https://nvdungx.github.io/charging-standard/)    
-[3] (https://en.eeworld.com.cn/news/qrs/eic683730.html)    
-[4] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)  
+[1] (https://en.eeworld.com.cn/news/qrs/eic683730.html)     
+[2] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)  
+ 
+  
+
 
 
 
