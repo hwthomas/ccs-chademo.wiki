@@ -2,28 +2,32 @@
 
 The Contactor Activation Sequence
 
-The start-up sequence operates through specific interlocking checkpoints:
+The start-up sequence operates through specific interlocking checkpoints:  
+
 [1] (https://uk.farnell.com/technical-resources/articles/charging-protocols-and-safety-standards-for-ev-charging-infrastructure)
     
 1.  Charger Readiness (d1):  
-  After physical connection and initial checks, the charger closes relay d1, outputting a 12V signal to the vehicle via Pin 2.
-  [1] (https://www.researchgate.net/publication/294708104_Safety_design_of_CHAdeMO_quick_charging_system), 
+  After physical connection and initial checks, the charger closes relay d1, outputting a 12V signal to the vehicle via Pin 2.  
+
+  [1] (https://www.researchgate.net/publication/294708104_Safety_design_of_CHAdeMO_quick_charging_system)    
   [2] (https://www.renhotecev.com/blog/ev-charging-connector-types-worldwide.html)
     
 2.  CAN Handshake:  
-  CAN communication initializes. The vehicle and charger exchange performance limits and parameters.
+  CAN communication initializes. The vehicle and charger exchange performance limits and parameters.  
     
-  [1] (https://www.youtube.com/watch?v=e95yKbtYNAw&t=429), 
+  [1] (https://www.youtube.com/watch?v=e95yKbtYNAw&t=429)   
   [2] (https://standards.iteh.ai/catalog/standards/iec/f9384248-fa01-4ab6-8bb6-67f2f00f1137/iec-61851-24-2023?srsltid=AfmBOoozjmTlYtIblIV5Drp3QrONDHZfaqmzrkbHYrEglgGcIBY8i42p)
     
 3.  Vehicle Permission (k):  
-  Once the vehicle validates the charger's parameters and confirms the isolation status, it closes its internal hardware switch k (Pin 4), enabling the 12V circuit to power its onboard main contactor coils.
-  [1] (https://www.renhotecev.com/blog/ev-charging-connector-types-worldwide.html), 
+  Once the vehicle validates the charger's parameters and confirms the isolation status, it closes its internal hardware switch k (Pin 4), enabling the 12V circuit to power its onboard main contactor coils.  
+
+  [1] (https://www.renhotecev.com/blog/ev-charging-connector-types-worldwide.html)   
   [2] (https://www.researchgate.net/publication/294708104_Safety_design_of_CHAdeMO_quick_charging_system)
     
 4.  Charger Power-on (d2): 
- The charger closes relay d2 (Pin 10) to supply the necessary current to sustain the vehicle's contactors. Only after the vehicle confirms its contactors are firmly closed is the digital flag 'vehicle charging enabled' transmitted, allowing the charger to ramp up the DC voltage. 
-  [1] (https://cdn.vector.com/cms/content/events/2021/vTES21/2_Testing_Day_E-Mobility/12_Slides_Dominik_HUSSFELDT_VAZQUEZ_Vector_Testing_Day_02_EN.pdf), 
+ The charger closes relay d2 (Pin 10) to supply the necessary current to sustain the vehicle's contactors. Only after the vehicle confirms its contactors are firmly closed is the digital flag 'vehicle charging enabled' transmitted, allowing the charger to ramp up the DC voltage.  
+ 
+  [1] (https://cdn.vector.com/cms/content/events/2021/vTES21/2_Testing_Day_E-Mobility/12_Slides_Dominik_HUSSFELDT_VAZQUEZ_Vector_Testing_Day_02_EN.pdf)  
   [2] (https://www.researchgate.net/publication/294708104_Safety_design_of_CHAdeMO_quick_charging_system)
     
 
@@ -37,7 +41,8 @@ Requested charging current set to 0 A. The charger ramps its output current down
 
 In the IEC 61851-23 standard, the timing and control sequences for the DC fast charging interface
 —specifically regarding contactor closing and opening—are split based on the designated architecture
- types: System A (CHAdeMO), System B (GB/T), and System C (CCS - Combined Charging System). 
+ types: System A (CHAdeMO), System B (GB/T), and System C (CCS - Combined Charging System).  
+ 
  [1] (https://webstore.iec.ch/en/publication/32973) 
 
 The critical contactor timing requirements and  milestones defined across these systems include:
@@ -45,6 +50,7 @@ The critical contactor timing requirements and  milestones defined across these 
     To protect hardware and prevent massive current inrushes or arcing, the main DC charging 
     contactors on the vehicle side are strictly forbidden from closing until a precise voltage 
     matching (pre-charge) condition is met.  
+  
     [1] (https://www.typhoon-hil.com/documentation/typhoon-hil-software-manual/References/iso15118_protocol.html)  
   
     Timing Condition:  
