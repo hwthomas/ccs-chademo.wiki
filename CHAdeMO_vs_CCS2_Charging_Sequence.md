@@ -57,32 +57,39 @@ The critical contactor timing requirements and  milestones defined across these 
   The EV electric supply equipment (EVSE) must adjust its output voltage to match the vehicle's actual battery voltage.  
   
   The Threshold: 
-  The EV side main contactor can only be closed once the offset between the EVSE output voltage and the target battery voltage is within a tight tolerance (typically ≤ ± 10 V or within a specified localized accuracy parameter per the standard). 
+  The EV side main contactor can only be closed once the offset between the EVSE output voltage and the target battery voltage is within a tight tolerance (typically ≤ ± 10 V or within a specified localized accuracy parameter per the standard).  
+
      [1] (https://www.typhoon-hil.com/documentation/typhoon-hil-software-manual/References/iso15118_protocol.html)
      
- 2. Normal Shutdown / Normal Disconnection SequenceDuring a standard termination of charging, the contactors must drop out in a coordinated fashion to ensure zero-current switching (switching under no-load):
-     Step 1: The charging current is commanded to ramp down toward zero.
-     Step 2: The EVSE output current must fall below a minimum threshold (typically < 1 A) before contactors are physically allowed to open.
-     Step 3: Once zero/low current is verified, the vehicle opens its DC contactors.
-     Step 4: The EVSE then opens its isolation contactors and discharges the remaining voltage on the cable down to a safe level (< 60 V DC) within a strict time limit usually < 1 second or up to 2 seconds depending on the specific System subsystem specification to prevent user exposure to high voltage upon unplugging).
-     3. Emergency Disconnection Timing  
-When a fault occurs (such as an insulation monitoring trip, interlock loop break, or a user pressing an Emergency Stop button): 
+ 2. Normal Shutdown / Normal Disconnection SequenceDuring a standard termination of charging, the contactors must drop out in a coordinated fashion to ensure zero-current switching (switching under no-load):  
+
+     Step 1: The charging current is commanded to ramp down toward zero.  
+     Step 2: The EVSE output current must fall below a minimum threshold (typically < 1 A) before contactors are physically allowed to open.  
+     Step 3: Once zero/low current is verified, the vehicle opens its DC contactors.  
+     Step 4: The EVSE then opens its isolation contactors and discharges the remaining voltage on the cable down to a safe level (< 60 V DC) within a strict time limit usually < 1 second or up to 2 seconds depending on the specific System subsystem specification to prevent user exposure to high voltage upon unplugging).  
+
+3. Emergency Disconnection Timing    
+When a fault occurs (such as an insulation monitoring trip, interlock loop break, or a user pressing an Emergency Stop button):  
+ 
      [1] (https://nvdungx.github.io/charging-standard/)  
   
      Emergency Stop Response: The system triggers an immediate shutdown. 
-     The EVSE is required to cut off power generation immediately and discharge the link voltage.  
+     The EVSE is required to cut off power generation immediately and discharge the link voltage.   
   
 Contactor Safety: While contactors are opened rapidly in an emergency, the protocols actively attempt to drop power electronically first to prevent breaking full load current physically, which would weld or damage the contactor contacts.  
   
-     4. Detailed Sequence Information by System Annexes  
+4. Detailed Sequence Information by System Annexes  
+
 The concrete technical timing charts, flowcharts, and exact millisecond thresholds for these sequences are detailed in the standard's specific annexes:  
-     [1] (https://en.eeworld.com.cn/news/qrs/eic683730.html), 
-     [2] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)
-     Annex AA: Specifications and timing for System A.
-     Annex BB: Specifications and timing for System B.
-     Annex CC: Detailed sequence diagrams, timing tolerances, and state transition requirements for System C. 
-     [1] (https://webstore.iec.ch/en/publication/32973), 
-     [2] (https://nvdungx.github.io/charging-standard/), 
-     [3] (https://en.eeworld.com.cn/news/qrs/eic683730.html), 
-     [4] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)
+     [1] (https://en.eeworld.com.cn/news/qrs/eic683730.html)   
+     [2] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)  
+     Annex AA: Specifications and timing for System A.  
+     Annex BB: Specifications and timing for System B.  
+     Annex CC: Detailed sequence diagrams, timing tolerances, and state transition requirements for System C.  
+ 
+     [1] (https://webstore.iec.ch/en/publication/32973)   
+     [2] (https://nvdungx.github.io/charging-standard/)   
+     [3] (https://en.eeworld.com.cn/news/qrs/eic683730.html)   
+     [4] (https://www.aichie.com/blog/what-is-the-standard-dc-charging-standard-for-electric-vehicles_b84)  
+
 
