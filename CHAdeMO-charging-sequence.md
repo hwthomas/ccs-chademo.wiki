@@ -1,3 +1,7 @@
+There are several temporary pages under this overall heading, as a result of several AI searches to clarify specific detail  
+  
+The plan is to combine all of this into a single detailed page.   (8/9/2026)  
+
 ### CCS2 Charger interface ###   
   
 A __CCS2 to CHAdeMO adapter__ needs to face both the __CCS2 charger__ __and__ the __CHAdeMO car__, and provide the CHAdeMO analogue sequence signals to convince the car that charging can go ahead. See https://openinverter.org/forum/viewtopic.php?p=59932#p59932 for CCS1/CCS2 differences, but here only the CCS2 interface is considered.  
