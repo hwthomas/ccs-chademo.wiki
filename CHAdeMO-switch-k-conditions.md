@@ -10,13 +10,17 @@ specific CAN bus messages, and voltage checks.
 [3] (https://www.scribd.com/document/824176016/CHAdeMO-2-0-en)  
    
 Closing the EV contactor requires several distinct conditions to be met before and after switch 'k' is engaged:  
-The Required Sequencing ConditionsSequence PhaseCondition TypeSpecific Requirement1.  
- 
-Compatibility Handshake CAN Bus  
-1. The EV and EVSE must complete a Battery/Charger Compatibility Check via CAN. 
+The Required Sequencing Conditions  
+  
+```  Sequence/     Condition/ 
+  Phase/        Type/            / Specific Requirement
+
+1.  Compatibility Handshake/     CAN Bus/     
+1. The EV and EVSE must complete a Battery  Charger/
+ Compatibility Check via CAN. 
 The EV verifies max/min voltage and current limits.  
   
-2. Physical Interlock Hardware  
+2. Physical Interlock/ Hardware  
 The connector mechanical lock must be engaged and confirmed  
   
 3. Vehicle Permission  
@@ -28,3 +32,5 @@ Upon recognizing switch 'k', the charger closes its circuit to initiate the insu
   
 5. Pre-Charge / Voltage Matching / Voltage Check  
 To prevent a massive inrush current (which would weld or destroy the EV contactors), the charger must match its output voltage to the EV's actual battery voltage. The vehicle checks that the difference between the charger voltage and the internal battery voltage is safe.  
+
+```
