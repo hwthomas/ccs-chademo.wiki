@@ -14,7 +14,7 @@ There is also a lot of historical information at the MyNissanLeaf forums [LEAF C
 ![CAN-bus frame layout](images/CAN-bus-frame.png)
  
 ### Length/timing of typical CAN messages  
-A typical message (as shown above) is 58 bits long, though bit-stuffing will change this a little.  However, at the standard bit-rate of 500,000 bits/sec, as used by Nissan, each message will take ~1.2mS, in comparison with to the QC-CAN message repeat rate of 100mS.  
+A typical message (as shown above) has an administrative overhead of ~50 bits, plus 64 bits for the 8 data bytes (though bit-stuffing will change this a little).  At the standard bit-rate of 500,000 bits/sec (2uS per bit), as used by Nissan, each message will take approximately 114 * 2uS = 228uS.  Actual measurements indicate ~200uS - 220uS, in comparison to the QC-CAN message repeat rate of 100mS.  The data bytes are sent least byte first (little-endian), as standard for network data.
  
 ### Active Multi-message queries  
 
