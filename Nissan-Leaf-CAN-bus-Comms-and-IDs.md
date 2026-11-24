@@ -12,7 +12,10 @@ There is also a lot of historical information at the MyNissanLeaf forums [LEAF C
 ### CAN-bus Frame Layout and byte order
   
 ![CAN-bus frame layout](images/CAN-bus-frame.png)
-
+ 
+### Length/timing of typical CAN messages  
+A typical message (as shown above) is 58 bits long, though bit-stuffing will change this a little.  However, at the standard bit-rate of 500,000 bits/sec, as used by Nissan, each message will take ~1.2mS, in comparison with to the QC-CAN message repeat rate of 100mS.  
+ 
 ### Active Multi-message queries  
 
 The LEAF uses standard 11-bit CAN frames exclusively (no 29-bit extended frames). As well as repeated individual messages which are ongoing on the CAN-buses (and can be passively monitored), active queries can be sent which trigger a multi-message response from the controller being addressed.
