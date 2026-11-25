@@ -87,10 +87,13 @@ There is also a note about 'wake-up' messages in [LEAF CANbus decoding](https://
   
 I don't know whether this is just for the Active polling messages, but will update here if I find out.  
 
-### Leaf CAN-buses  
-
-(insert CANbus details here)  
-  
+### Leaf CAN-buses   
+* EV CAN: Covers high-voltage battery/BMS data, state of charge (SOC), etc  
+* CAR CAN: General vehicle telemetry such as gear state, odometer, doors, lights, etc  
+* AV CAN: Audio/visual and infotainment unit communication  
+* QC CAN: Quick Charge (CHAdeMO) charging bus    
+* OBD-II Interface: Routed via CAN gateway that isolates the port and powers down when switched off. Access via ELM327 (LeafSpy) dongle  
+ 
 ### Setup commands for ELM327
 
     # End-of-line: 0x0D
